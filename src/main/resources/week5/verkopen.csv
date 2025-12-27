@@ -1,0 +1,101 @@
+Datum;Klantnaam;Categorie;Producten;Status
+2025-01-01;An Albers;Tuin;Hark:15.0,Gieter:12.5,Grond:5.0,Plant:8.0,Schop:20.0;COMPLETED
+2025-01-01;Jan Janssen;Elektronica;Laptop:1200.0,Muis:25.5,Monitor:250.0;COMPLETED
+2025-01-02;Bert Baas;Kantoor;Pen:2.0,Papier:5.0,Nietjes:3.0;COMPLETED
+2025-01-02;Piet Peters;Home;Lamp:45.0,Kussen:15.0;PENDING
+2025-01-03;Clara Coenen;Elektronica;Smartphone:800.0,Hoesje:20.0;COMPLETED
+2025-01-03;Dirk de Decker;Home;Zetel:450.0,Tapijt:120.0,Kader:30.0,Spiegel:55.0;COMPLETED
+2025-01-04;Jan Janssen;Kantoor;Laptopstand:45.0,USB-C-Dock:120.0;COMPLETED
+2025-01-05;An Albers;Home;Handdoek:10.0,Zeep:5.0,Matje:15.0,Borstel:7.0;COMPLETED
+2025-01-05;Bert Baas;Elektronica;Koptelefoon:150.0;COMPLETED
+2025-01-06;Clara Coenen;Tuin;Bloempot:12.0,Zaden:3.5,Heggenschaar:45.0;PENDING
+2025-01-07;Jan Janssen;Elektronica;Toetsenbord:85.0,Webcam:60.0;COMPLETED
+2025-01-08;An Albers;Kantoor;Agenda:12.0,Inkt:45.0,Post-its:4.0,Map:3.0,Lijm:2.5;COMPLETED
+2025-01-09;Piet Peters;Tuin;Grastrimmer:89.0;COMPLETED
+2025-01-10;Bert Baas;Home;Koffiezet:75.0,Mok:8.0,Lepels:12.0;COMPLETED
+2025-01-11;Clara Coenen;Kantoor;Bureaustoel:210.0;COMPLETED
+2025-01-12;Dirk de Decker;Elektronica;Speaker:110.0,Kabel:15.0;PENDING
+2025-01-13;Jan Janssen;Home;Gordijnen:140.0,Stang:35.0;COMPLETED
+2025-01-14;An Albers;Tuin;Bank:180.0,Kussen:25.0,Tafel:120.0;COMPLETED
+2025-01-15;Bert Baas;Elektronica;Monitor:250.0;COMPLETED
+2025-01-15;Bert Baas;Kantoor;Printer:150.0,Papier:5.0,Scanner:90.0;COMPLETED
+2025-01-15;Clara Coenen;Elektronica;Tablet:350.0,Stylus:40.0,Cover:25.0;COMPLETED
+2025-01-15;Clara Coenen;Kantoor;Stoelmat:35.0;COMPLETED
+2025-01-15;Jan Janssen;Home;Doos:5.0,Tape:3.0;COMPLETED
+2025-01-15;Piet Peters;Home;Deurmat:15.0,Kapstok:25.0;COMPLETED
+2025-01-16;An Albers;Home;Vaas:18.0,Bloemen:15.0,Kaars:7.5;COMPLETED
+2025-01-16;Bert Baas;Tuin;Zaden:4.0,Mest:10.0;COMPLETED
+2025-01-16;Clara Coenen;Tuin;Zaden:5.0;COMPLETED
+2025-01-16;Dirk de Decker;Kantoor;Muismat:12.0,Headset:45.0;COMPLETED
+2025-01-16;Jan Janssen;Elektronica;Batterijen:12.0,Lader:25.0,Powerbank:45.0;COMPLETED
+2025-01-16;Piet Peters;Elektronica;Toetsenbord:45.0;COMPLETED
+2025-01-17;An Albers;Elektronica;Usb:15.0,Sd:25.0;COMPLETED
+2025-01-17;Bert Baas;Tuin;Slang:30.0,Sproeier:22.0,Koppeling:5.0;COMPLETED
+2025-01-17;Clara Coenen;Elektronica;Muis:25.0;COMPLETED
+2025-01-17;Dirk de Decker;Tuin;Hark:12.0;COMPLETED
+2025-01-17;Piet Peters;Home;Lamp:25.0;COMPLETED
+2025-01-17;Piet Peters;Kantoor;Schrift:4.0,Pen:2.0;PENDING
+2025-01-18;An Albers;Home;Lamp:30.0;COMPLETED
+2025-01-18;Clara Coenen;Home;Klok:35.0,Batterij:4.0;COMPLETED
+2025-01-18;Dirk de Decker;Kantoor;Papier:5.0;COMPLETED
+2025-01-18;Dirk de Decker;Tuin;Grond:5.0,Mest:12.0,Handschoenen:10.0,Schop:22.0;COMPLETED
+2025-01-18;Jan Janssen;Tuin;Grond:5.0,Zaden:4.0;COMPLETED
+2025-01-19;An Albers;Elektronica;Webcam:55.0;COMPLETED
+2025-01-19;Bert Baas;Home;Spiegel:45.0;COMPLETED
+2025-01-19;Jan Janssen;Kantoor;Scanner:110.0;COMPLETED
+2025-01-19;Jan Janssen;Kantoor;Whiteboard:65.0,Markers:12.0,Wisser:5.0;COMPLETED
+2025-01-20;An Albers;Elektronica;Smartwatch:220.0,Bandje:25.0;COMPLETED
+2025-01-20;Bert Baas;Elektronica;Gsm:550.0,Lader:20.0;COMPLETED
+2025-01-20;Bert Baas;Home;Pan:45.0,Mes:30.0,Plank:20.0,Mixer:60.0;COMPLETED
+2025-01-20;Clara Coenen;Kantoor;Tacker:35.0;COMPLETED
+2025-01-20;Jan Janssen;Tuin;Hark:18.0;COMPLETED
+2025-01-21;Bert Baas;Home;Spiegel:50.0;COMPLETED
+2025-01-21;Clara Coenen;Tuin;Parasol:85.0,Voet:40.0;PENDING
+2025-01-21;Clara Coenen;Tuin;Plant:15.0,Pot:10.0;COMPLETED
+2025-01-21;Piet Peters;Elektronica;Gps:150.0;COMPLETED
+2025-01-22;An Albers;Kantoor;Nietmachine:15.0,Perforator:12.0;COMPLETED
+2025-01-22;Clara Coenen;Kantoor;Agenda:10.0;COMPLETED
+2025-01-22;Dirk de Decker;Tuin;Heggenschaar:65.0;PENDING
+2025-01-22;Jan Janssen;Home;Kast:250.0,Grepen:15.0,Schroeven:5.0;COMPLETED
+2025-01-22;Piet Peters;Home;Tapijt:85.0;COMPLETED
+2025-01-23;An Albers;Home;Kussen:15.0,Dekbed:85.0;COMPLETED
+2025-01-23;Bert Baas;Elektronica;Router:95.0,Switch:45.0,Patchkabel:10.0;COMPLETED
+2025-01-23;Dirk de Decker;Kantoor;Pen:1.5;COMPLETED
+2025-01-23;Piet Peters;Elektronica;Hub:30.0;COMPLETED
+2025-01-24;An Albers;Elektronica;Laptop:1100.0;COMPLETED
+2025-01-24;Dirk de Decker;Tuin;Plant:12.0;COMPLETED
+2025-01-24;Jan Janssen;Kantoor;Map:5.0,Pen:2.0;COMPLETED
+2025-01-24;Piet Peters;Tuin;Hamer:18.0,Nagels:5.0;COMPLETED
+2025-01-25;An Albers;Home;Kussen:15.0;COMPLETED
+2025-01-25;Bert Baas;Elektronica;Hub:35.0;COMPLETED
+2025-01-25;Clara Coenen;Elektronica;Microfoon:120.0,Statief:35.0,Filter:20.0;COMPLETED
+2025-01-25;Dirk de Decker;Home;Schilderij:95.0,Lijst:30.0;COMPLETED
+2025-01-25;Jan Janssen;Tuin;Snoeier:20.0;COMPLETED
+2025-01-26;An Albers;Tuin;Kruiwagen:75.0,Band:15.0;COMPLETED
+2025-01-26;Bert Baas;Home;Kussen:10.0;COMPLETED
+2025-01-26;Clara Coenen;Tuin;Snoeier:25.0;COMPLETED
+2025-01-26;Jan Janssen;Kantoor;Bureaulamp:45.0;COMPLETED
+2025-01-26;Jan Janssen;Kantoor;Pen:2.0;COMPLETED
+2025-01-27;Bert Baas;Elektronica;Kabel:10.0;COMPLETED
+2025-01-27;Bert Baas;Home;Servies:120.0,Bestek:65.0,Glazen:40.0;COMPLETED
+2025-01-27;Clara Coenen;Kantoor;Inkt:35.0;COMPLETED
+2025-01-27;Clara Coenen;Kantoor;Rekenmachine:25.0;PENDING
+2025-01-27;Piet Peters;Home;Klok:20.0;COMPLETED
+2025-01-28;An Albers;Home;Handdoek:10.0,Zeep:5.0;COMPLETED
+2025-01-28;Clara Coenen;Tuin;Pot:8.0;COMPLETED
+2025-01-28;Dirk de Decker;Kantoor;Papier:5.0;COMPLETED
+2025-01-28;Jan Janssen;Elektronica;SSD:110.0,Behuizing:20.0;COMPLETED
+2025-01-28;Piet Peters;Elektronica;Muis:20.0;PENDING
+2025-01-29;An Albers;Elektronica;Monitor:200.0;COMPLETED
+2025-01-29;Bert Baas;Tuin;Luchter:140.0,Kabel:25.0;COMPLETED
+2025-01-29;Dirk de Decker;Tuin;Grond:5.0;COMPLETED
+2025-01-29;Piet Peters;Home;Vaas:15.0;COMPLETED
+2025-01-30;An Albers;Home;Handdoek:8.0;COMPLETED
+2025-01-30;Dirk de Decker;Kantoor;Map:4.0;COMPLETED
+2025-01-30;Jan Janssen;Tuin;Slang:25.0;COMPLETED
+2025-01-30;Piet Peters;Kantoor;Pen:2.0,Papier:5.0;COMPLETED
+2025-01-31;An Albers;Elektronica;Lader:20.0;COMPLETED
+2025-01-31;Bert Baas;Home;Pan:50.0;COMPLETED
+2025-01-31;Clara Coenen;Home;Poef:45.0;COMPLETED
+2025-01-31;Dirk de Decker;Elektronica;Muis:35.0,Pad:15.0;COMPLETED
+2025-01-31;Jan Janssen;Kantoor;Nietjes:2.0;COMPLETED
