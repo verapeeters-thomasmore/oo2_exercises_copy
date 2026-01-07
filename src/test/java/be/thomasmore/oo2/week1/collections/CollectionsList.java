@@ -8,7 +8,7 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class Collections_List {
+public class CollectionsList {
     @Test
     void collections() {
         // Basis klasse voor alle verzamelingen: Collection
@@ -17,7 +17,7 @@ public class Collections_List {
         Collection<Object> c2 = new HashSet<>();
         Collection<Integer> c3 = new TreeSet<>();
         Collection<LocalDateTime> c4 = new PriorityQueue<>();
-        Collection<Collections_List> c5 = new Stack<>();
+        Collection<CollectionsList> c5 = new Stack<>();
 
         c1.add("First element in the list");
         c1.add(123.45);
@@ -29,7 +29,7 @@ public class Collections_List {
 
         c3.add(123);
         c4.add(LocalDateTime.now());
-        c5.add(new Collections_List());
+        c5.add(new CollectionsList());
 
         assertEquals(3, c1.size());  // Standaard voor Collection: size() geeft het aantal elementen terug
         assertEquals(BigDecimal.TEN, c2.iterator().next()); // Een iterator stapt over de elementen in de collectie

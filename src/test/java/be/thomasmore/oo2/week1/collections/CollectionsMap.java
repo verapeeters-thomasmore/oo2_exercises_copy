@@ -3,7 +3,7 @@ package be.thomasmore.oo2.week1.collections;
 import java.math.BigDecimal;
 import java.util.*;
 
-public class Collections_Map {
+public class CollectionsMap {
     void collections() {
         // Basis klasse voor alle verzamelingen: Collection
 
