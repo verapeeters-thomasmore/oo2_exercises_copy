@@ -1,9 +1,12 @@
 package be.thomasmore.oo2.week3_OPL;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.*;
 
 public class ProductProcessor {
-    public static void main(String[] args) {
+    @Test
+    public void testProductProcessing() {
         Product product1 = new Product("Laptop", 1200.00);
         Product product2 = new Product("Smartphone", 800.00);
         Product product3 = new Product("Tablet", 400.00);

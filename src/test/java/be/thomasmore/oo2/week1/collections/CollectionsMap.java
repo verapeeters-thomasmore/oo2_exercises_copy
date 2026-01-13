@@ -1,9 +1,14 @@
 package be.thomasmore.oo2.week1.collections;
 
+import org.junit.jupiter.api.Test;
+
 import java.math.BigDecimal;
 import java.util.*;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class CollectionsMap {
+    @Test
     void collections() {
         // Basis klasse voor alle verzamelingen: Collection
 
@@ -12,8 +17,13 @@ public class CollectionsMap {
         Collection c3 = new TreeSet();
         Collection c4 = new PriorityQueue();
         Collection c5 = new Stack();
+
+        assertEquals(0, c1.size());
+        assertTrue(c2.isEmpty());
+        assertFalse(c3.contains(1));
     }
 
+    @Test
     void listIterate() {
         List<String> l1 = new ArrayList();
         l1.add("Brugge");
@@ -23,8 +33,10 @@ public class CollectionsMap {
 
         String[] cities = {"Brugge", "Antwerpen", "Mechelen", "Kortrijk"};
         List<String> myList = new ArrayList<>();
-        myList.addAll(List.of("Brugge", "Antwerpen", "Mechelen", "Kortrijk"));
-        myList.add(10, "Leuven");
+        myList.addAll(List.of(cities));
+
+        assertThrows(IndexOutOfBoundsException.class, () -> myList.add(10, "Leuven"));
+        myList.add(myList.size()-1, "Leuven");
 
         for (String stad : l1) {
             if (stad.contains("en")) {
@@ -53,6 +65,7 @@ public class CollectionsMap {
 //                });
     }
 
+    @Test
     void list() {
         List<String> l1 = new ArrayList();
         l1.add("First element in the list");
@@ -72,6 +85,7 @@ public class CollectionsMap {
         System.out.println(l3.pop());
     }
 
+    @Test
     void map() {
         Map<String, Integer> m1 = new HashMap();
         m1.put("First element in the map", 1);

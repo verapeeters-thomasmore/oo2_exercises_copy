@@ -66,6 +66,7 @@ public class CollectionsList {
         assertEquals("New Second", l1.get(1));
     }
 
+    @Test
     void listIterate() {
         List<String> myList = new ArrayList();
         myList.add("Brugge");
@@ -80,12 +81,18 @@ public class CollectionsList {
             }
         }
         targetList.sort(Comparator.naturalOrder());
+        System.out.println("Steden met 'en' in de naam (methode 1):");
+        targetList.forEach(System.out::println);
 
         List<String> targetList2 =
             myList.stream().filter(stad -> stad.contains("en"))
                     .map(String::toUpperCase)
                     .sorted()
                     .toList();
+
+        System.out.println("Steden met 'en' in de naam (methode 2):");
+        targetList2.forEach(System.out::println);
+        assertEquals(targetList, targetList2);
     }
 
     @Test
@@ -108,7 +115,8 @@ public class CollectionsList {
 
         assertEquals("Third First", in1lijn.trim());  // De volgorde van elementen in een set is niet gegarandeerd
     }
-    
+
+    @Test
     void stack() {
         List<String> l1 = new ArrayList();
         l1.add("First element in the list");
@@ -159,6 +167,6 @@ public class CollectionsList {
         assertFalse(m1.containsKey("Second"));
 
         // Probeer een waarde toe te voegen voor een eventueel bestaande sleutel
-        m1.putIfAbsent("Third", 300);
+        assertEquals(33, m1.putIfAbsent("Third", 300));
     }
 }
