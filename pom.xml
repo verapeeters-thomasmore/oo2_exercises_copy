@@ -12,7 +12,7 @@
     <description>Exercises for Object-Oriented Programming 2 course.</description>
 
     <properties>
-        <maven.compiler.release>23</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <dependencies>
