@@ -85,10 +85,10 @@ public class CollectionsList {
         targetList.forEach(System.out::println);
 
         List<String> targetList2 =
-            myList.stream().filter(stad -> stad.contains("en"))
-                    .map(String::toUpperCase)
-                    .sorted()
-                    .toList();
+                myList.stream().filter(stad -> stad.contains("en"))
+                        .map(String::toUpperCase)
+                        .sorted()
+                        .toList();
 
         System.out.println("Steden met 'en' in de naam (methode 2):");
         targetList2.forEach(System.out::println);
@@ -168,5 +168,10 @@ public class CollectionsList {
 
         // Probeer een waarde toe te voegen voor een eventueel bestaande sleutel
         assertEquals(33, m1.putIfAbsent("Third", 300));
+
+        // Haal een waarde op voor een bepaalde key,
+        // of als die niet gevonden is geef je een defaultWaarde terug
+        assertEquals(33, m1.getOrDefault("Third", 99999));
+        assertEquals(99999, m1.getOrDefault("UNKNOWN KEY", 99999));
     }
 }
