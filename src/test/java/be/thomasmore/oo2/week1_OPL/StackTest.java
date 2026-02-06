@@ -7,6 +7,7 @@ import java.util.Stack;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+//exercise 7 and 8
 public class StackTest {
     boolean isBalanced(String expression) {
         Stack<Character> stack = new Stack<>();

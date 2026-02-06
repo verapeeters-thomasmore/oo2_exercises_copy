@@ -7,6 +7,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+//exercise 9 and 10
 public class MapTest {
     @Test
     void map_simple() {

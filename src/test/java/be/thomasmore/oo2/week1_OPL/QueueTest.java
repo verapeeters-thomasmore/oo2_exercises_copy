@@ -9,6 +9,7 @@ import java.util.Queue;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+//exercise 5 and 6
 public class QueueTest {
     @Test
     void queueSimple() {
