@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL;
+package be.thomasmore.oo2.week2_OPL;
 
 import org.junit.jupiter.api.Test;
 
