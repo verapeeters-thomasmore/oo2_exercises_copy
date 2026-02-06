@@ -2,6 +2,7 @@ package be.thomasmore.oo2.week1_OPL.collections.exercise8;
 
 import java.util.Stack;
 
+//een alternatieve oplossing van dezelfde oefening vind je in test week1_OPL/StackTest.java
 public class HaakjesValidatie {
     public static void main(String[] args) {
         HaakjesValidatie haakjesValidatie = new HaakjesValidatie();

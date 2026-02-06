@@ -3,6 +3,7 @@ package be.thomasmore.oo2.week1_OPL.collections.exercise5;
 import java.util.LinkedList;
 import java.util.Queue;
 
+//een alternatieve oplossing van dezelfde oefening vind je in test week1_OPL/QueueTest.java
 public class SimpleQueue {
     public static void main(String[] args) {
         Queue<String> klantenrij = new LinkedList<>();
