@@ -1,10 +1,11 @@
 package be.thomasmore.oo2.week1_OPL.exercise1;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ListSimple {
     public static void main(String[] args) {
-        ArrayList<String> list = new ArrayList<String>();
+        List<String> list = new ArrayList<String>();
         list.add("Annie");
         list.add("Mohamed");
         list.add("Edward");

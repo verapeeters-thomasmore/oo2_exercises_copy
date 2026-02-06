@@ -1,9 +1,10 @@
 package be.thomasmore.oo2.week1_OPL.exercise2;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ListStudentenManagement {
-    private ArrayList<String> studentenlijst = new ArrayList<>();
+    private List<String> studentenlijst = new ArrayList<>();
 
     public ListStudentenManagement() {
         studentenlijst.add("Jan Peeters");
