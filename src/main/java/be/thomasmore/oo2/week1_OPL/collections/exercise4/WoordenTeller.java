@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL.exercise4;
+package be.thomasmore.oo2.week1_OPL.collections.exercise4;
 
 import java.util.Collections;
 import java.util.HashSet;

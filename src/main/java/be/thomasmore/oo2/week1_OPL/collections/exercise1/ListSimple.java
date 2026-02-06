@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL.exercise1;
+package be.thomasmore.oo2.week1_OPL.collections.exercise1;
 
 import java.util.ArrayList;
 import java.util.List;

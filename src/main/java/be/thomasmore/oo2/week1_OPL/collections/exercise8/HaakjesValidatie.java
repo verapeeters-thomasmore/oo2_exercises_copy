@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL.exercise8;
+package be.thomasmore.oo2.week1_OPL.collections.exercise8;
 
 import java.util.Stack;
 

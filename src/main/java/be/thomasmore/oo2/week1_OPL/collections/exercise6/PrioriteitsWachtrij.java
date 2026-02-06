@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL.exercise6;
+package be.thomasmore.oo2.week1_OPL.collections.exercise6;
 
 import java.util.PriorityQueue;
 import java.util.Queue;

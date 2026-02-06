@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week1_OPL.exercise5;
+package be.thomasmore.oo2.week1_OPL.collections.exercise5;
 
 import java.util.LinkedList;
 import java.util.Queue;
