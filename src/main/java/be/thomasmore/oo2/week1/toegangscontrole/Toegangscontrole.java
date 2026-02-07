@@ -9,8 +9,8 @@ public class Toegangscontrole {
     private final List<Inschrijving> inschrijvingen;
 
     public Toegangscontrole() {
-        leden = readAndMapCSV("week2/ledenlijst.csv", parts -> new Lid(parts[0], parts[1]));
-        inschrijvingen = readAndMapCSV("week2/inschrijvingen.csv", parts -> new Inschrijving(parts[0], parts[1]));
+        leden = readAndMapCSV("week1/ledenlijst.csv", parts -> new Lid(parts[0], parts[1]));
+        inschrijvingen = readAndMapCSV("week1/inschrijvingen.csv", parts -> new Inschrijving(parts[0], parts[1]));
     }
 
     public void printBadges(List<String> bezoekers) {

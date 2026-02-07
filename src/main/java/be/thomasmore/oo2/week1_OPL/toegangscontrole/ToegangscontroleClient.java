@@ -9,7 +9,7 @@ public class ToegangscontroleClient {
         Toegangscontrole toegangscontrole = new Toegangscontrole();
 
         List<String> bezoekers;
-        bezoekers = readAllLinesFromResource("week2/bezoekers.txt");
+        bezoekers = readAllLinesFromResource("week1/bezoekers.txt");
 
         toegangscontrole.printBadges(bezoekers);
     }
