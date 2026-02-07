@@ -3,7 +3,7 @@ package be.thomasmore.oo2.week1_OPL.collections.exercise6;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
-//een alternatieve oplossing van dezelfde oefening vind je in test week1_OPL/QueueTest.java
+//een alternatieve oplossing van dezelfde oefening vind je in test week1_OPL/collections/QueueTest.java
 public class PrioriteitsWachtrij {
     public static void main(String[] args) {
         System.out.println("Priority Queue met natuurlijke volgorde: ");
