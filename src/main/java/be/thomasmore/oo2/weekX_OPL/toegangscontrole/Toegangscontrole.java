@@ -1,6 +1,5 @@
-package be.thomasmore.oo2.week2_OPL.toegangscontrole;
+package be.thomasmore.oo2.weekX_OPL.toegangscontrole;
 
-import javax.swing.text.html.Option;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Predicate;

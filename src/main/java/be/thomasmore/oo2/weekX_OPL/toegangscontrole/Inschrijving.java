@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week2_OPL.toegangscontrole;
+package be.thomasmore.oo2.weekX_OPL.toegangscontrole;
 
 public class Inschrijving {
     private final String lidnummer;
