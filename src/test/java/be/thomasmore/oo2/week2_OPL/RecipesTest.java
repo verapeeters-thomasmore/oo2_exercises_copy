@@ -240,39 +240,4 @@ public class RecipesTest {
         assertEquals("bakpoeder: 1", result.get(3).toString());
     }
 
-    @Test
-    public void ingredientNamesSortedOnNumberOfRecipes() {
-        List<IngredientWithRecipes> result = recipesFromCsv.stream()
-                .flatMap(recipe -> recipe.getIngredients().stream())
-                .map(Ingredient::getName)
-                .distinct()
-                .map(ingredientName -> new IngredientWithRecipes(
-                        ingredientName,
-                        recipesFromCsv.stream()
-                                .filter(recipe -> recipe.getIngredients()
-                                        .stream()
-                                        .anyMatch(ingredient -> ingredient.getName().equals(ingredientName)))
-                                .toList())
-                )
-                .sorted((ingLeft, ingrRight) -> Integer.compare(ingrRight.getRecipes().size(), ingLeft.getRecipes().size()))
-                .toList();
-
-        List<String> resultStrings = result.stream()
-                .map(ingredientWithRecipes -> ingredientWithRecipes.getIngredient() + ": " +
-                        ingredientWithRecipes.getRecipes().stream()
-                                .map(Recipe::getName)
-                                .collect(Collectors.joining(", ")))
-                .toList();
-
-        resultStrings.stream().forEach(System.out::println);
-
-
-        assertEquals(95, result.size());
-        assertEquals(95, resultStrings.size());
-        assertEquals("kip: Kip Curry, Paella, Biryani, Kip Paprikash, Quesadilla, Groene Curry", resultStrings.get(0));
-        assertEquals("kaas: Tacos, Rundvleesburger, Lasagne, Burrito, Quesadilla", resultStrings.get(1));
-        assertEquals("rijst: Sushi Schotel, Kip Curry, Paella, Burrito", resultStrings.get(2));
-        assertEquals("garnalen: Pad Thai, Dim Sum, Tom Yum Soep, Tempura", resultStrings.get(3));
-    }
-
 }

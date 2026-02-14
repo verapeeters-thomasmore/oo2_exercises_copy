@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.IntSummaryStatistics;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -89,7 +90,7 @@ public class PersonTest {
     @Test
     public void personsNamesOfPersonsBetween24And26() {
         String names = persons.stream()
-                .filter(person -> person.getAge() > 24 && person.getAge() < 26 )
+                .filter(person -> person.getAge() > 24 && person.getAge() < 26)
                 .map(person -> person.getName())
                 .collect(Collectors.joining(", "));
 
@@ -99,7 +100,7 @@ public class PersonTest {
     @Test
     public void personsInAntwerpen() {
         String names = persons.stream()
-                .filter(person -> person.getCity().equals("Antwerpen") )
+                .filter(person -> person.getCity().equals("Antwerpen"))
                 .map(person -> person.getName())
                 .collect(Collectors.joining(", "));
 
@@ -135,6 +136,22 @@ public class PersonTest {
         assertEquals("Sarah", cities.get(0).getPersons().get(2).getName());
         assertEquals("Fien", cities.get(0).getPersons().get(3).getName());
         assertEquals("Youssef", cities.get(0).getPersons().get(4).getName());
+    }
+
+    @Test
+    public void personsByCitiesWithGroupingBy() {
+        Map<String, List<Person>> cities = persons.stream()
+                .collect(Collectors.groupingBy(Person::getCity));
+
+        System.out.println(cities);
+
+        assertEquals(8, cities.size());
+        assertEquals(5, cities.get("Antwerpen").size());
+        assertEquals("Jan", cities.get("Antwerpen").get(0).getName());
+        assertEquals("Emma", cities.get("Antwerpen").get(1).getName());
+        assertEquals("Sarah", cities.get("Antwerpen").get(2).getName());
+        assertEquals("Fien", cities.get("Antwerpen").get(3).getName());
+        assertEquals("Youssef", cities.get("Antwerpen").get(4).getName());
     }
 
 }
