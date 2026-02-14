@@ -7,13 +7,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PersonTest {
     private List<Person> persons = readAndMapCSV("week2/persons.csv", parts -> new Person(parts[0], Integer.parseInt(parts[1]), parts[2]));
+
+    @Test
+    public void allPersons() {
+        System.out.println(persons);
+        assertEquals(35, persons.size());
+        assertEquals("Jan", persons.get(0).getName());
+        assertEquals(16, persons.get(0).getAge());
+        assertEquals("Antwerpen", persons.get(0).getCity());
+    }
 
     @Test
     public void personsAgeStats() {

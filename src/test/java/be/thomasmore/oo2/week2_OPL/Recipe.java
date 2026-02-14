@@ -15,6 +15,14 @@ public class Recipe {
         this.allergens = allergens;
     }
 
+    public String print() {
+        String result = "===== " + name + " (" + type + ") =====\n";
+        result += ingredients.stream()
+                .map(ingredient -> "   " + ingredient.toString())
+                .collect(java.util.stream.Collectors.joining("\n"));
+        return result;
+    }
+
     public String getName() {
         return name;
     }
@@ -47,13 +55,6 @@ public class Recipe {
         this.allergens = allergens;
     }
 
-    public String print() {
-        String result = "===== " + name + " (" + type + ") =====\n";
-        result += ingredients.stream()
-                .map(ingredient -> "   " + ingredient.toString())
-                .collect(java.util.stream.Collectors.joining("\n"));
-        return result;
-    }
 
     @Override
     public String toString() {
