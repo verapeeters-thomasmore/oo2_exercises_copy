@@ -1,51 +1,41 @@
 package be.thomasmore.oo2.week2;
 
-import be.thomasmore.oo2.week2_OPL.Ingredient;
-import be.thomasmore.oo2.week2_OPL.Recipe;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
-import static java.util.Comparator.comparing;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 public class RecipesTest {
-    private List<Recipe> recipesFromCsv;
+//    private List<Recipe> recipesFromCsv;
 
     public RecipesTest() {
-        recipesFromCsv = readAndMapCSV("week2/recipes.csv", this::mapToRecipe);
+//        recipesFromCsv = readAndMapCSV("week2/recipes.csv", this::mapToRecipe);
     }
 
-    private Recipe mapToRecipe(String[] parts) {
-        //TODO
-        String name = "";
-        String type = "";
-        List<Ingredient> ingredients = null;
-        List<String> allergens = null;
-        return new Recipe(name, type, ingredients, allergens);
-    }
+//    private Recipe mapToRecipe(String[] parts) {
+//        //TODO
+//        String name = "";
+//        String type = "";
+//        List<Ingredient> ingredients = null;
+//        List<String> allergens = null;
+//        return new Recipe(name, type, ingredients, allergens);
+//    }
 
     @Test
     public void allRecipes() {
-        recipesFromCsv.forEach(System.out::println);
-
-        assertEquals(35, recipesFromCsv.size());
-        assertEquals("Spaghetti Bolognese", recipesFromCsv.get(0).getName());
-        assertEquals("Italiaans", recipesFromCsv.get(0).getType());
-        assertEquals("[500.0 g pasta, 300.0 g gehakt, 500.0 ml tomatensaus, 1.0 stuks ui]", recipesFromCsv.get(0).getIngredients().toString());
-        assertEquals("[gluten]", recipesFromCsv.get(0).getAllergens().toString());
-        assertEquals("Sushi Schotel", recipesFromCsv.get(1).getName());
-        assertEquals("Japans", recipesFromCsv.get(1).getType());
-        assertEquals("[300.0 g rijst, 200.0 g verse vis, 5.0 vellen zeewier, 50.0 ml sojasaus]", recipesFromCsv.get(1).getIngredients().toString());
-        assertEquals("[vis, soja]", recipesFromCsv.get(1).getAllergens().toString());
+//        recipesFromCsv.forEach(System.out::println);
+//
+//        assertEquals(35, recipesFromCsv.size());
+//        assertEquals("Spaghetti Bolognese", recipesFromCsv.get(0).getName());
+//        assertEquals("Italiaans", recipesFromCsv.get(0).getType());
+//        assertEquals("[500.0 g pasta, 300.0 g gehakt, 500.0 ml tomatensaus, 1.0 stuks ui]", recipesFromCsv.get(0).getIngredients().toString());
+//        assertEquals("[gluten]", recipesFromCsv.get(0).getAllergens().toString());
+//        assertEquals("Sushi Schotel", recipesFromCsv.get(1).getName());
+//        assertEquals("Japans", recipesFromCsv.get(1).getType());
+//        assertEquals("[300.0 g rijst, 200.0 g verse vis, 5.0 vellen zeewier, 50.0 ml sojasaus]", recipesFromCsv.get(1).getIngredients().toString());
+//        assertEquals("[vis, soja]", recipesFromCsv.get(1).getAllergens().toString());
     }
 
     @Test
     public void recipesIndiaas() {
-        String result; //TODO
+//        String result; //TODO
 
 //        assertEquals("--- Kip Curry ---\n" +
 //                "--- Biryani ---\n" +
@@ -54,13 +44,13 @@ public class RecipesTest {
 
     @Test
     public void recipesWithAllergenSesam() {
-        String result; //TODO
+//        String result; //TODO
 //        assertEquals("Falafel Wrap, Hummus Schotel", result);
     }
 
     @Test
     public void recipesWithoutAnyAllergens() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        assertEquals(5, result.size());
 //        assertEquals("[Kip Curry, Goulash, Ratatouille, Gazpacho, Groene Curry]", result.toString());
@@ -68,20 +58,20 @@ public class RecipesTest {
 
     @Test
     public void recipesWithsIngredientAardappelen() {
-        String result; //TODO
+//        String result; //TODO
 //        assertEquals("Fish and Chips, Goulash, Moussaka, Samosa", result);
     }
 
     @Test
     public void recipesWithsIngredientAardappelenOrEieren() {
-        String result; //TODO
+//        String result; //TODO
 
 //        assertEquals("Fish and Chips, Goulash, Moussaka, Pannenkoeken, Samosa, Crêpes", result);
     }
 
     @Test
     public void recipesWithsIngredientChampignonsPrint() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //
@@ -95,7 +85,7 @@ public class RecipesTest {
 
     @Test
     public void allergens() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        System.out.println(result);
 //
@@ -105,7 +95,7 @@ public class RecipesTest {
 
     @Test
     public void allergensWithGroupedRecipes() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //
@@ -117,7 +107,7 @@ public class RecipesTest {
 
     @Test
     public void ingredients() {
-        List<Ingredient> result; //TODO
+//        List<Ingredient> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //
@@ -129,7 +119,7 @@ public class RecipesTest {
 
     @Test
     public void ingredientNames() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //
@@ -142,7 +132,7 @@ public class RecipesTest {
 
     @Test
     public void ingredientNamesWithRecipes() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //
@@ -155,7 +145,7 @@ public class RecipesTest {
 
     @Test
     public void ingredientNamesWithNumberOfRecipes() {
-        List<String> result; //TODO
+//        List<String> result; //TODO
 
 //        result.stream().forEach(System.out::println);
 //

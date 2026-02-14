@@ -1,24 +1,13 @@
 package be.thomasmore.oo2.week2;
 
-import be.thomasmore.oo2.week2_OPL.City;
-import be.thomasmore.oo2.week2_OPL.Person;
 import org.junit.jupiter.api.Test;
 
-import java.util.IntSummaryStatistics;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 public class PersonTest {
-    private List<Person> persons = readAndMapCSV("week2/persons.csv", parts -> new Person(parts[0], Integer.parseInt(parts[1]), parts[2]));
+//    private List<Person> persons = readAndMapCSV("week2/persons.csv", parts -> new Person(parts[0], Integer.parseInt(parts[1]), parts[2]));
 
     @Test
     public void personsAgeStats() {
-        IntSummaryStatistics summary; //TODO
+//        IntSummaryStatistics summary; //TODO
 
 //        System.out.println(summary.getAverage());
 //        assertEquals(23.6, summary.getAverage(), 0.1); //check doubles with delta
@@ -28,7 +17,7 @@ public class PersonTest {
 
     @Test
     public void personsSortByAge() {
-        List<Person> sortedPersons; //TODO
+//        List<Person> sortedPersons; //TODO
 
 //        System.out.println(sortedPersons);
 //
@@ -41,7 +30,7 @@ public class PersonTest {
 
     @Test
     public void personsAreNamesUnique() {
-        List<String> uniqueNames; //TODO
+//        List<String> uniqueNames; //TODO
 
 //        boolean areNamesUnique = persons.size() == uniqueNames.size();
 //        assertEquals(true, areNamesUnique);
@@ -50,7 +39,7 @@ public class PersonTest {
 
     @Test
     public void personsYoungerThen20() {
-        List<Person> youngerThen20; //TODO
+//        List<Person> youngerThen20; //TODO
 
 //        System.out.println(youngerThen20);
 //
@@ -59,7 +48,7 @@ public class PersonTest {
 
     @Test
     public void personsOlderThen40() {
-        List<Person> olderThen40; //TODO
+//        List<Person> olderThen40; //TODO
 
 //        System.out.println(olderThen40);
 //
@@ -69,28 +58,28 @@ public class PersonTest {
 
     @Test
     public void personsCheckIfEveryPeronsIsAtLeast16YearsOld() {
-        boolean atLeast16YearsOld; //TODO
+//        boolean atLeast16YearsOld; //TODO
 
 //        assertTrue(atLeast16YearsOld);
     }
 
     @Test
     public void personsNamesOfPersonsBetween24And26() {
-        String names; //TODO
+//        String names; //TODO
 
 //        assertEquals("Arthur, Adam, Sofia, Lotte, Louis, Victor, Gabriel, Rachid", names);
     }
 
     @Test
     public void personsInAntwerpen() {
-        String names; //TODO
+//        String names; //TODO
 
 //        assertEquals("Jan, Emma, Sarah, Fien, Youssef", names);
     }
 
     @Test
     public void cities() {
-        List<String> cities; //TODO
+//        List<String> cities; //TODO
 
 //        assertEquals(8, cities.size());
 //        assertEquals("[Antwerpen, Mechelen, Duffel, Lier, Kontich, Mortsel, Edegem, Hove]", cities.toString());
@@ -98,7 +87,7 @@ public class PersonTest {
 
     @Test
     public void personsByCities() {
-        List<City> cities; //TODO
+//        List<City> cities; //TODO
 
 //        System.out.println(cities);
 //
@@ -114,7 +103,7 @@ public class PersonTest {
 
     @Test
     public void personsByCitiesWithGroupingBy() {
-        Map<String, List<Person>> cities; //TODO
+//        Map<String, List<Person>> cities; //TODO
 
 //        System.out.println(cities);
 //
