@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week2.verkoopsrapport;
+package be.thomasmore.oo2.weekXX.verkoopsrapport;
 
 import java.time.LocalDate;
 import java.util.Map;
