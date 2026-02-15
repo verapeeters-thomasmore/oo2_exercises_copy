@@ -1,24 +1,23 @@
 package be.thomasmore.oo2.week2;
 
-import be.thomasmore.oo2.week2_OPL.Person;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class City {
     private String city;
-    private List<be.thomasmore.oo2.week2_OPL.Person> persons;
+    private List<Person> persons;
 
     public City(String city) {
         this.city = city;
         this.persons = new ArrayList<>();
     }
-    public City(String city, List<be.thomasmore.oo2.week2_OPL.Person> persons) {
+
+    public City(String city, List<Person> persons) {
         this.city = city;
         this.persons = persons;
     }
 
-    public void addPerson(be.thomasmore.oo2.week2_OPL.Person person) {
+    public void addPerson(Person person) {
         this.persons.add(person);
     }
 
@@ -30,7 +29,7 @@ public class City {
         this.city = city;
     }
 
-    public List<be.thomasmore.oo2.week2_OPL.Person> getPersons() {
+    public List<Person> getPersons() {
         return persons;
     }
 
