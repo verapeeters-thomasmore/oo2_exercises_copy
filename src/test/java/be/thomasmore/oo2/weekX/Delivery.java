@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3;
+package be.thomasmore.oo2.weekX;
 
 public class Delivery {
     private String name;

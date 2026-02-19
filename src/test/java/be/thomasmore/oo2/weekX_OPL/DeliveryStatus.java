@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3_OPL;
+package be.thomasmore.oo2.weekX_OPL;
 
 public enum DeliveryStatus {
     IN_PROGRESS(5) {
