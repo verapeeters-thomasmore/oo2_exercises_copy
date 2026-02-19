@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3;
+package be.thomasmore.oo2.week3.records;
 
 public record Point(int x, int y) {
     public static final Point ORIGIN = new Point(0, 0);
