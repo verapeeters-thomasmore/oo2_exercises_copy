@@ -49,10 +49,12 @@ public class WinterOlympicsTest {
     @Test
     public void allAthletes() {
         athletesFromCsv.forEach(System.out::println);
+
         assertEquals(30, athletesFromCsv.size());
         assertEquals("Johannes Thingnes Bø", athletesFromCsv.get(0).name());
         assertEquals("Norway", athletesFromCsv.get(0).country());
         assertEquals("Biathlon", athletesFromCsv.get(0).sport());
+        
         //achievements with time
         assertEquals("Achievement[eventName=Men's 10km Sprint, rank=1, medal=Gold, score=null, time=24:00.4]",
                 athletesFromCsv.get(0).achievements().get(0).toString());
