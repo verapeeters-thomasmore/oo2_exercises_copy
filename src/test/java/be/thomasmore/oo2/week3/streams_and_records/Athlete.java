@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3_OPL;
+package be.thomasmore.oo2.week3.streams_and_records;
 
 import java.util.List;
 

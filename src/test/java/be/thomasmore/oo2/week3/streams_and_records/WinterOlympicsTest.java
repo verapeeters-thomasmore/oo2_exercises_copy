@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3_OPL;
+package be.thomasmore.oo2.week3.streams_and_records;
 
 import org.junit.jupiter.api.Test;
 
@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
-import static java.util.Comparator.comparing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WinterOlympicsTest {
