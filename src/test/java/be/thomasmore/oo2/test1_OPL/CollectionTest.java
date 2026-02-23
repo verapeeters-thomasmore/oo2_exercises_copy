@@ -11,7 +11,7 @@ public class CollectionTest {
 
     @Test
     void woordenLijst_zonderStreams() {
-        // Oefening op Map en Set
+        // Oefening op Map en Set (Zonder Stream!)
         // Verzamel de woorden in woorden.txt in een map waarvan de sleutel een letter is
         // en de waarde een lijst van unieke (!) woorden die met die letter beginnen
         // Zoek daarna de letter (en het aantal) die het vaakst voorkomt als eerste letter
@@ -38,29 +38,5 @@ public class CollectionTest {
         assertEquals(31, maxCount);
         assertEquals("S", maxLetter);
     }
-
-    @Test
-    void lijnenMetHuisOfStraat() {
-        List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
-
-        long count = lines.stream()
-                .filter(l -> l.contains("huis") || l.contains("straat"))
-                .count();
-
-        assertEquals(5, count);
-    }
-    @Test
-    void woordScore() {
-        List<String> list = List.of("ik", "fiets", "naar", "het", "huis", "langs", "de", "straat");
-        List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
-
-        int score = lines.stream().flatMap(s -> Arrays.stream(s.split(" ")))
-                .filter(list::contains)
-                .mapToInt(woord -> list.indexOf(woord) + 1)
-                .sum();
-
-        assertEquals(223, score);
-    }
-
 
 }
