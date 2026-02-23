@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class SpelClient {
     public static void main(String[] args) {
-        Map<String, Integer> finaleScores = FileUtils.readAllLinesFromResource("week3/uno.txt")
+        Map<String, Integer> finaleScores = FileUtils.readAllLinesFromResource("week4/uno.txt")
                 .stream()
                 .map(SpelClient::mapLijnNaarKaartenDek)
                 .map(SpelClient::speelSpel)

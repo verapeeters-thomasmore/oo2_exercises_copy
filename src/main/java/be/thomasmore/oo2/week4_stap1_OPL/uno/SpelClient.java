@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week3_OPL.uno;
+package be.thomasmore.oo2.week4_stap1_OPL.uno;
 
 import be.thomasmore.oo2.utilities.FileUtils;
 
@@ -7,7 +7,7 @@ import java.util.List;
 
 public class SpelClient {
     public static void main(String[] args) {
-        FileUtils.readAllLinesFromResource("week3/uno.txt")
+        FileUtils.readAllLinesFromResource("week4/uno.txt")
                 .stream()
                 .map(SpelClient::mapLijnNaarKaartenDek)
                 .forEach(SpelClient::speelSpel);
