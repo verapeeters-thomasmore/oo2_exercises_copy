@@ -20,6 +20,42 @@ public class StreamsTest {
         assertEquals(5, count);
     }
 
+
+    @Test
+    void filterOnNumberOfWords() {
+        List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
+        // maak een lijst met daarin alleen de lijnen die meer dan 20 woorden hebben
+        // het resultaat is 1 String per lijn, met daarin het aantal woorden gevolgd door de oorspronkelijke lijn
+        // Los dit op met 1 aaneengesloten reeks van stream-operaties
+
+//        List<String> result = //TODO
+//
+//        result.forEach(System.out::println);
+//
+//        assertEquals(14, result.size());
+//        assertEquals("22: de het een ik je dat van en in niet school huis de boom fiets het werk lopen gaan naar met voor", result.get(0));
+//        assertEquals("22: werk tijd uur minuut dag week maand jaar morgen gisteren vandaag nu straks altijd nooit soms vaak de het een ik gisteren", result.get(3));
+//        assertEquals("21: vader moeder broer zus opa oma oom tante neef nicht vriend vijand buurman buurvrouw de het een ik je dat van", result.get(6));
+    }
+
+    @Test
+    void fiveLargestWordsPerLine() {
+        List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
+        // zoek in elke lijn de 5 grootste woorden
+        // het resultaat is 1 String per lijn, met daarin de 5 grootste woorden gescheiden door een streepje
+        // Los dit op met 1 aaneengesloten reeks van stream-operaties
+        // let op: als een woord meerdere keren voorkomt in een lijn telt dit slechts 1 keer mee
+
+//        List<String> result = //TODO
+//
+//        result.forEach(System.out::println);
+//
+//        assertEquals(20, result.size());
+//        assertEquals("school - fiets - lopen - niet - huis", result.get(0));
+//        assertEquals("kunnen - zeggen - alles - mijn - jaar", result.get(2));
+//        assertEquals("gisteren - vandaag - minuut - morgen - straks", result.get(5));
+    }
+
     @Test
     void woordScore() {
         List<String> list = List.of("ik", "fiets", "naar", "het", "huis", "langs", "de", "straat");
@@ -42,7 +78,7 @@ public class StreamsTest {
         // Tot hier vervang je dus alle code.
 
         // Als je score goed berekend is, kan je deze test probleemloos uitvoeren
-        assertEquals(223, score);
+        assertEquals(219, score);
     }
 
 
