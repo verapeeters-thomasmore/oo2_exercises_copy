@@ -10,7 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class StreamsTest {
 
     @Test
-    void lijnenMetHuisOfStraat() {
+    void countLinesWithHuisOrStraat() {
+        // Zoek het aantal lijnen in woorden.txt waarin het woord "huis" of "straat" voorkomt.
+        // Los dit op met 1 aaneengesloten reeks van stream-operaties
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
 
         long count = lines.stream()
@@ -19,6 +21,7 @@ public class StreamsTest {
 
         assertEquals(5, count);
     }
+
     @Test
     void woordScore() {
         List<String> list = List.of("ik", "fiets", "naar", "het", "huis", "langs", "de", "straat");
