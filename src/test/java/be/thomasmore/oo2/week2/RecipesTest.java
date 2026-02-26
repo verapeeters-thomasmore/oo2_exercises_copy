@@ -1,39 +1,22 @@
 package be.thomasmore.oo2.week2;
 
-import be.thomasmore.oo2.week2_OPL.Ingredient;
-import be.thomasmore.oo2.week2_OPL.Recipe;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
-
 public class RecipesTest {
-    private List<Recipe> recipesFromCsv;
+//    private List<Recipe> recipesFromCsv;
 
     public RecipesTest() {
-        recipesFromCsv = readAndMapCSV("week2/recipes.csv", this::mapToRecipe);
+//        recipesFromCsv = readAndMapCSV("week2/recipes.csv", this::mapToRecipe);
     }
 
-    private be.thomasmore.oo2.week2_OPL.Recipe mapToRecipe(String[] parts) {
-        String name = parts[0];
-        String type = parts[1];
-        String ingredientsString = parts[2].substring(1, parts[2].length() - 1); // Remove []
-        List<be.thomasmore.oo2.week2_OPL.Ingredient> ingredients = Arrays.stream(ingredientsString.split(","))
-                .map(s -> {
-                    String[] ingredientParts = s.trim().split(" ", 3);
-                    return new Ingredient(ingredientParts[2], Double.parseDouble(ingredientParts[0]), ingredientParts[1]);
-                })
-                .collect(Collectors.toList());
-        String allergensString = parts[3].substring(1, parts[3].length() - 1); // Remove []
-        List<String> allergens = Arrays.stream(allergensString.split(","))
-                .map(String::trim)
-                .collect(Collectors.toList());
-        return new Recipe(name, type, ingredients, allergens);
-    }
-
+//    private Recipe mapToRecipe(String[] parts) {
+//        //TODO
+//        String name = "";
+//        String type = "";
+//        List<Ingredient> ingredients = null;
+//        List<String> allergens = null;
+//        return new Recipe(name, type, ingredients, allergens);
+//    }
 
     @Test
     public void allRecipes() {
