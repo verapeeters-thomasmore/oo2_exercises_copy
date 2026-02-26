@@ -11,15 +11,26 @@ public class CollectionTest {
 
     @Test
     void woordenLijst_zonderStreams() {
-        // Oefening op Map en Set (zonder Stream!)
+        // Oefening op Collections (zonder Stream!)
         // Verzamel de woorden in woorden.txt in een map waarvan de sleutel een letter is
         // en de waarde een lijst van unieke (!) woorden die met die letter beginnen
-        // Zoek daarna de letter (en het aantal) die het vaakst voorkomt als eerste letter
+        // Zoek daarna in een 2e stap de letter (en het aantal) die het vaakst voorkomt als eerste letter
+        // Gebruik de classes uit de Collection-hierarchy die het meest geschikt zijn voor deze oefening
 
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
 
+        //stap 1:
+        //TODO: maak de map
+//        assertEquals(24, map.size());
+//        assertEquals(10, map.get("A").size());
+//        assertEquals(30, map.get("B").size());
+//        assertEquals(null, map.get(""));
+//        assertEquals(null, map.get("Q"));
+
+        //stap 2:
         int maxCount = 0;
         String maxLetter = "";
+        //TODO: bereken maxCount en maxLetter
 
         assertEquals(31, maxCount);
         assertEquals("S", maxLetter);

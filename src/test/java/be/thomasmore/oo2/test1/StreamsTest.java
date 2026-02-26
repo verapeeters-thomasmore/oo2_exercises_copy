@@ -10,9 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class StreamsTest {
 
     @Test
-    void lijnenMetHuisOfStraat() {
-        // Zoek in hoeveel lijnen in woorden.txt het woord "huis" of "straat" voorkomt.
-        // Gebruik hiervoor 1 enkele lijn, gebruik makend van Stream
+    void countLinesWithHuisOrStraat() {
+        // Zoek het aantal lijnen in woorden.txt waarin het woord "huis" of "straat" voorkomt.
+        // Los dit op met 1 aaneengesloten reeks van stream-operaties
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
 
         long count = 0;
@@ -28,6 +28,7 @@ public class StreamsTest {
         // Vervang deze code door 1 enkel Stream statement
         // te beginnen met: int score = lines.stream(). ...
         // Gebruik flatMap, filter en mapToInt
+        // Los dit op met 1 aaneengesloten reeks van stream-operaties
         int score = 0;
         for (String line : lines) {
             String[] words = line.split(" ");
@@ -43,4 +44,6 @@ public class StreamsTest {
         // Als je score goed berekend is, kan je deze test probleemloos uitvoeren
         assertEquals(223, score);
     }
+
+
 }
