@@ -30,8 +30,14 @@ public class CollectionTest {
                 map.get(firstLetter).add(word);
             }
         }
+        map.forEach((k, v) -> System.out.println(k + ": " + v.size()));
+
         assertEquals(24, map.size());
         assertEquals(10, map.get("A").size());
+        assertEquals("[angst, algoritme, appel, altijd, array, alles, als, azijn, avond, automobiel]", map.get("A").toString());
+        assertEquals(6, map.get("E").size());
+        assertEquals("[ei, eten, en, eieren, einde, een]", map.get("E").toString());
+        assertEquals(23, map.get("M").size());
         assertEquals(30, map.get("B").size());
         assertEquals(null, map.get(""));
         assertEquals(null, map.get("Q"));

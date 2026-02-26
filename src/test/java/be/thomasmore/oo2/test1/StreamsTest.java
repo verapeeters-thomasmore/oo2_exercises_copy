@@ -24,7 +24,7 @@ public class StreamsTest {
     @Test
     void filterOnNumberOfWords() {
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
-        // maak een lijst met daarin alleen de lijnen die meer dan 20 woorden hebben
+        // maak een lijst met daarin alleen de lijnen die meer dan 20 woorden bevatten
         // het resultaat is 1 String per lijn, met daarin het aantal woorden gevolgd door de oorspronkelijke lijn
         // Los dit op met 1 aaneengesloten reeks van stream-operaties
 
@@ -41,7 +41,7 @@ public class StreamsTest {
     @Test
     void fiveLongestWordsPerLine() {
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
-        // zoek in elke lijn de 5 grootste woorden
+        // zoek in elke lijn de 5 langste woorden
         // het resultaat is 1 String per lijn, met daarin de 5 langste woorden gescheiden door een streepje
         // Los dit op met 1 aaneengesloten reeks van stream-operaties
         // let op: als een woord meerdere keren voorkomt in een lijn telt dit slechts 1 keer mee
