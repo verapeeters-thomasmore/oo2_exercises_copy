@@ -39,10 +39,10 @@ public class StreamsTest {
     }
 
     @Test
-    void fiveLargestWordsPerLine() {
+    void fiveLongestWordsPerLine() {
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
         // zoek in elke lijn de 5 grootste woorden
-        // het resultaat is 1 String per lijn, met daarin de 5 grootste woorden gescheiden door een streepje
+        // het resultaat is 1 String per lijn, met daarin de 5 langste woorden gescheiden door een streepje
         // Los dit op met 1 aaneengesloten reeks van stream-operaties
         // let op: als een woord meerdere keren voorkomt in een lijn telt dit slechts 1 keer mee
 

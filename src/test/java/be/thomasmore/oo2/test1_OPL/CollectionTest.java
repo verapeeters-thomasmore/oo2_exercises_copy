@@ -15,6 +15,7 @@ public class CollectionTest {
         // Verzamel de woorden in woorden.txt in een map waarvan de sleutel een letter is
         // en de waarde een lijst van unieke (!) woorden die met die letter beginnen
         // Zoek daarna in een 2e stap de letter (en het aantal) die het vaakst voorkomt als eerste letter
+        // bekijk de asserts om beter te snappen wat de bedoeling is!
         // Gebruik de classes uit de Collection-hierarchy die het meest geschikt zijn voor deze oefening
 
         List<String> lines = FileUtils.readAllLinesFromResource("test1/woorden.txt");
