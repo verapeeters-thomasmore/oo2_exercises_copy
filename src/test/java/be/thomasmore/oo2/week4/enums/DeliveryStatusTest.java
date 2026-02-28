@@ -7,24 +7,24 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DeliveryStatusTest {
 
     @Test
-    public void DeliveryStatusSimpleTest() {
+    public void deliveryStatusV1Test() {
 //        DeliveryStatus newDeliveryStatus = new DeliveryStatus(); //compiler error!
         //enum from file DeliveryStatus.java:
-        DeliveryStatus deliveryStatus = DeliveryStatus.SHIPPED;
-        DeliveryStatus deliveryStatus2 = DeliveryStatus.DELIVERED;
+        DeliveryStatusV1 deliveryStatus = DeliveryStatusV1.SHIPPED;
+        DeliveryStatusV1 deliveryStatus2 = DeliveryStatusV1.DELIVERED;
 
-        if (deliveryStatus == DeliveryStatus.DELIVERED) {
+        if (deliveryStatus == DeliveryStatusV1.DELIVERED) {
             System.out.println("The order was already delivered");
         }
 
-        assertEquals(DeliveryStatus.SHIPPED, deliveryStatus);
-        assertEquals(DeliveryStatus.DELIVERED, deliveryStatus2);
-        assertNotEquals(DeliveryStatus.IN_PROGRESS, deliveryStatus);
+        assertEquals(DeliveryStatusV1.SHIPPED, deliveryStatus);
+        assertEquals(DeliveryStatusV1.DELIVERED, deliveryStatus2);
+        assertNotEquals(DeliveryStatusV1.IN_PROGRESS, deliveryStatus);
         assertNotEquals(deliveryStatus, deliveryStatus2);
     }
 
     @Test
-    public void DeliveryStatusV2Test() {
+    public void deliveryStatusV2Test() {
         //enum from file DeliveryStatusV2.java:
         DeliveryStatusV2 deliveryStatus = DeliveryStatusV2.SHIPPED;
         DeliveryStatusV2 deliveryStatus2 = DeliveryStatusV2.DELIVERED;
@@ -34,7 +34,7 @@ public class DeliveryStatusTest {
     }
 
     @Test
-    public void DeliveryStatusV3Test() {
+    public void deliveryStatusV3Test() {
         //enum from file DeliveryStatusV3.java:
         DeliveryStatusV3 deliveryStatus = DeliveryStatusV3.SHIPPED;
         DeliveryStatusV3 deliveryStatus2 = DeliveryStatusV3.DELIVERED;
@@ -44,7 +44,7 @@ public class DeliveryStatusTest {
     }
 
     @Test
-    public void DeliveryStatusV4Test() {
+    public void deliveryStatusV4Test() {
         //enum from file DeliveryStatusV4.java:
         DeliveryStatusV4 deliveryStatus = DeliveryStatusV4.SHIPPED;
         DeliveryStatusV4 deliveryStatus2 = DeliveryStatusV4.DELIVERED;

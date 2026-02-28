@@ -1,6 +1,7 @@
 package be.thomasmore.oo2.weekX;
 
 import be.thomasmore.oo2.week3.records.Point;
+import be.thomasmore.oo2.week4.enums.DeliveryStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

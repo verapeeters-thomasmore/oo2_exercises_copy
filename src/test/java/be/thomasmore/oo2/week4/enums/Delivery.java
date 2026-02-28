@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.weekX;
+package be.thomasmore.oo2.week4.enums;
 
 public class Delivery {
     private String name;
