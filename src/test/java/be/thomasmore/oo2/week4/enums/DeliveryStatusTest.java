@@ -18,6 +18,7 @@ public class DeliveryStatusTest {
         }
 
         assertEquals(DeliveryStatusV1.SHIPPED, deliveryStatus);
+        assertEquals("SHIPPED", deliveryStatus.toString());
         assertEquals(DeliveryStatusV1.DELIVERED, deliveryStatus2);
         assertNotEquals(DeliveryStatusV1.IN_PROGRESS, deliveryStatus);
         assertNotEquals(deliveryStatus, deliveryStatus2);
