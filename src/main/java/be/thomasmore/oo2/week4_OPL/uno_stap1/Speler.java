@@ -30,25 +30,4 @@ public class Speler {
     public void neemKaart(KaartenDek kaartenDek) {
         kaarten.add(kaartenDek.neemKaart());
     }
-
-    public boolean isUitgespeeld() {
-        return kaarten.isEmpty();
-    }
-
-    public UNOKaart volgendeKaart(KaartenDek kaartenDek) {
-        UNOKaart laatsteKaart = kaartenDek.getLaatstAfgelegdeKaart();
-
-        List<UNOKaart> geldigeKaarten = new ArrayList<>(kaarten.stream().filter(kaart -> kaart.isGeldigOp(laatsteKaart)).toList());
-        if (geldigeKaarten.isEmpty()) {
-            neemKaart(kaartenDek);
-            return null;
-        }
-
-        geldigeKaarten.sort((kaart1, kaart2) -> kaart2.getWaarde() - kaart1.getWaarde());
-
-        UNOKaart volgendeKaart = geldigeKaarten.getFirst();
-        kaartenDek.legKaart(volgendeKaart);
-        kaarten.remove(volgendeKaart);
-        return volgendeKaart;
-    }
 }

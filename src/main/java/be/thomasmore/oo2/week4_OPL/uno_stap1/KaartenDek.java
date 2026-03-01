@@ -6,7 +6,6 @@ import java.util.Queue;
 
 public class KaartenDek {
     private final Queue<UNOKaart> kaarten = new LinkedList<>();
-    private UNOKaart laatstAfgelegdeKaart;
 
     public KaartenDek(List<UNOKaart> cards) {
         kaarten.addAll(cards);
@@ -14,14 +13,5 @@ public class KaartenDek {
 
     public UNOKaart neemKaart() {
         return kaarten.remove();
-    }
-
-    public void legKaart(UNOKaart kaart) {
-        laatstAfgelegdeKaart = kaart;
-        kaarten.add(kaart);
-    }
-
-    public UNOKaart getLaatstAfgelegdeKaart() {
-        return laatstAfgelegdeKaart;
     }
 }

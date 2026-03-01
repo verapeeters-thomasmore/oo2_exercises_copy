@@ -33,8 +33,4 @@ public enum UNOKaart {
     public int getWaarde() {
         return waarde;
     }
-
-    public boolean isGeldigOp(UNOKaart laatsteKaart) {
-        return code.charAt(0) == laatsteKaart.code.charAt(0) || code.charAt(1) == laatsteKaart.code.charAt(1);
-    }
 }
