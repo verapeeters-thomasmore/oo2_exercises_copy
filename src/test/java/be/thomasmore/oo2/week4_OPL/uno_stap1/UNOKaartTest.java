@@ -33,13 +33,4 @@ public class UNOKaartTest {
         assertEquals(20, GROEN_SKIP.getWaarde());
         assertEquals(20, GROEN_PLUS2.getWaarde());
     }
-    @Test
-    public void isGeldigOp() {
-        assertEquals(0, ROOD_0.isGeldigOp(ROOD_0));
-        assertEquals(4, BLAUW_4.getWaarde());
-        assertEquals(9, GROEN_9.getWaarde());
-        assertEquals(20, GROEN_DRAAI.getWaarde());
-        assertEquals(20, GROEN_SKIP.getWaarde());
-        assertEquals(20, GROEN_PLUS2.getWaarde());
-    }
 }

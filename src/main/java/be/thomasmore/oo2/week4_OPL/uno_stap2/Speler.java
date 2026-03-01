@@ -15,6 +15,14 @@ public class Speler {
         return naam;
     }
 
+    public int getAantalKaarten() {
+        return kaarten.size();
+    }
+
+    public UNOKaart showKaart(int index) {
+        return kaarten.get(index);
+    }
+
     public int totaleWaarde() {
         return kaarten.stream().map(UNOKaart::getWaarde).reduce(Integer::sum).orElse(0);
     }
