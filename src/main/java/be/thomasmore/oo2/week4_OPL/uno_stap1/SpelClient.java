@@ -13,7 +13,7 @@ public class SpelClient {
                 .forEach(SpelClient::speelSpel);
     }
 
-    private static void speelSpel(KaartenDek kaartenDek) {
+    static void speelSpel(KaartenDek kaartenDek) {
         System.out.println("Nieuw spel");
         System.out.println("----------");
 
@@ -31,7 +31,7 @@ public class SpelClient {
         System.out.println();
     }
 
-    private static KaartenDek mapLijnNaarKaartenDek(String lijn) {
+    static KaartenDek mapLijnNaarKaartenDek(String lijn) {
         ArrayList<UNOKaart> kaarten = new ArrayList<>();
 
         for (String code: lijn.split(" "))

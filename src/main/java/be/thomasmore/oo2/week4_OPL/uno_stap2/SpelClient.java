@@ -47,7 +47,7 @@ public class SpelClient {
         return spelers;
     }
 
-    private static KaartenDek mapLijnNaarKaartenDek(String lijn) {
+    static KaartenDek mapLijnNaarKaartenDek(String lijn) {
         ArrayList<UNOKaart> kaarten = new ArrayList<>();
 
         for (String code: lijn.split(" "))
