@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week4_OPL.uno;
+package be.thomasmore.oo2.week4_OPL.uno_stap1;
 
 import java.util.ArrayList;
 import java.util.List;

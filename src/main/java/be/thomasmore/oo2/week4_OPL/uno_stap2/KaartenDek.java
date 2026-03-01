@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week4_stap1_OPL.uno;
+package be.thomasmore.oo2.week4_OPL.uno_stap2;
 
 import java.util.LinkedList;
 import java.util.List;
