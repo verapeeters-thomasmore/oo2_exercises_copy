@@ -20,7 +20,7 @@ public class Speler {
     }
 
     public void neemKaart(KaartenDek kaartenDek) {
-        kaarten.add(kaartenDek.volgendeKaart());
+        kaarten.add(kaartenDek.neemKaart());
     }
 
     public boolean isUitgespeeld() {

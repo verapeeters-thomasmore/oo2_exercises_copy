@@ -62,6 +62,6 @@ public class Spel {
             spelers.forEach(speler -> speler.neemKaart(kaartenDek));
         }
 
-        kaartenDek.legKaart(kaartenDek.volgendeKaart());
+        kaartenDek.legKaart(kaartenDek.neemKaart());
     }
 }

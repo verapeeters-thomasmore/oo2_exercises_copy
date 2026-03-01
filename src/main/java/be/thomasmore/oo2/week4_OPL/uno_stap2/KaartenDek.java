@@ -11,7 +11,7 @@ public class KaartenDek {
         kaarten.addAll(cards);
     }
 
-    public UNOKaart volgendeKaart() {
+    public UNOKaart neemKaart() {
         return kaarten.remove();
     }
 }
