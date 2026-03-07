@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week5_OPL.verkoopsrapport;
+package be.thomasmore.oo2.weekX_OPL.verkoopsrapport;
 
 public enum VerkoopStatus {
     COMPLETED,
