@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.weekX_OPL.toegangscontrole;
+package be.thomasmore.oo2.weekX_OPL.toegangscontrole_stap3;
 
 import java.util.Objects;
 

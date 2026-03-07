@@ -1,3 +1,3 @@
-package be.thomasmore.oo2.week5_OPL.toegangscontrole_stap2;
+package be.thomasmore.oo2.weekX_OPL.toegangscontrole_stap1;
 
 public record Inschrijving(String lidnummer, String rol) {}

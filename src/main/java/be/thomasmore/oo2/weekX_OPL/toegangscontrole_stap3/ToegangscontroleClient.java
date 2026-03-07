@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week5_OPL.toegangscontrole;
+package be.thomasmore.oo2.weekX_OPL.toegangscontrole_stap3;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ public class ToegangscontroleClient {
         bezoekers = readAllLinesFromResource("week1/bezoekers.txt");
 
         toegangscontrole.printBadges(bezoekers, entry -> {
-            String lidNummer = entry.getKey().lidnummer();
-            String naam = entry.getKey().naam();
+            String lidNummer = entry.getKey().getLidnummer();
+            String naam = entry.getKey().getNaam();
             String rol = entry.getValue();
             System.out.println(lidNummer + ": " + naam + " (" + rol + ")");
         });

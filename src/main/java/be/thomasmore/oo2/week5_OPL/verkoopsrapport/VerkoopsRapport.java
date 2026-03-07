@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 public class VerkoopsRapport {
     public void maakRapport(LocalDate datumVan, LocalDate datumTot) {
         // 1. Haal de data op en filter één keer op datum
-        List<RapportLijn> gefilterdeLijnen = FileUtils.readAndMapCSV("week5/verkopen.csv", this::mapNaarRapportLijn)
+        List<RapportLijn> gefilterdeLijnen = FileUtils.readAndMapCSV("week7/verkopen.csv", this::mapNaarRapportLijn)
                 .stream()
                 .dropWhile(lijn -> lijn.datum().isBefore(datumVan))
                 .takeWhile(lijn -> lijn.datum().isBefore(datumTot.plusDays(1)))

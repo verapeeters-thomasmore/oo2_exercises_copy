@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.week5_OPL.doolhof;
+package be.thomasmore.oo2.weekX_OPL.doolhof;
 
 import be.thomasmore.oo2.utilities.FileUtils;
 
