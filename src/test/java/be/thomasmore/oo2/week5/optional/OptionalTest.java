@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.weekX.optional;
+package be.thomasmore.oo2.week5.optional;
 
 import org.junit.jupiter.api.Test;
 

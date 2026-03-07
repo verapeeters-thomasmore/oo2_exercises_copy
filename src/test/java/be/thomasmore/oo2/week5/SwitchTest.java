@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.weekX;
+package be.thomasmore.oo2.week5;
 
 import be.thomasmore.oo2.week3.records.Point;
 import be.thomasmore.oo2.week4.enums.DeliveryStatus;
