@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class VerkeersLichtTest {
+public class VerkeerslichtTest {
     @Test
     public void testVerkeersLicht() {
         assertEquals(30, VerkeersLicht.ROOD.getDuurSeconden());
