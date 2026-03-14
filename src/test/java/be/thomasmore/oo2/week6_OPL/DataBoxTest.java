@@ -8,28 +8,52 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DataBoxTest {
-    private final DataBox<String> box = new DataBox<>();
+    record Game(int id, String name, double price) {
+    }
+
+    private final DataBox<String> boxWithStrings = new DataBox<>();
+    private final DataBox<Game> boxWithGames = new DataBox<>();
 
     @Test
     void testAddAndSizeStrings() {
-        // De box is bij declaratie al aangemaakt: private final DataBox<String> box = new DataBox<>();
-        box.add("Item 1");
-        box.add("Item 2");
+        boxWithStrings.add("Item 1");
+        boxWithStrings.add("Item 2");
 
-        int size = box.getSize();
+        int size = boxWithStrings.getSize();
+
+        assertEquals(2, size, "Na het toevoegen van twee objecten moet de size 2 zijn.");
+    }
+
+    @Test
+    void testAddAndSizeBoxOfGames() {
+        boxWithGames.add(new Game(1, "The Legend of Zelda: Ocarina of Time", 19.99));
+        boxWithGames.add(new Game(2, "Super Mario Odyssey", 49.99));
+
+        int size = boxWithGames.getSize();
 
         assertEquals(2, size, "Na het toevoegen van twee objecten moet de size 2 zijn.");
     }
 
     @Test
     void testRemoveDuplicates() {
-        box.add("Java");
-        box.add("Java");
-        box.add("Python");
+        boxWithStrings.add("Java");
+        boxWithStrings.add("Java");
+        boxWithStrings.add("Python");
 
-        box.removeDuplicates();
+        boxWithStrings.removeDuplicates();
 
-        assertEquals(2, box.getSize(), "Duplicaten moeten verwijderd zijn.");
+        assertEquals(2, boxWithStrings.getSize(), "Duplicaten moeten verwijderd zijn.");
+    }
+
+    @Test
+    void testRemoveDuplicatesBoxOfGames() {
+        boxWithGames.add(new Game(101, "Minecraft", 29.99));
+        boxWithGames.add(new Game(101, "Minecraft", 29.99));
+        boxWithGames.add(new Game(102, "Terraria", 9.99));
+
+        boxWithGames.removeDuplicates();
+
+        assertEquals(2, boxWithGames.getSize(), "Duplicaten moeten verwijderd zijn.");
     }
 
     @Test
@@ -47,22 +71,49 @@ public class DataBoxTest {
     }
 
     @Test
-    void testSearchAndSize() {
-        box.add("Appel");
-        box.add("Peer");
-        box.add("Banaan");
+    void testAsStringsBoxOfGames() {
+        boxWithGames.add(new Game(50, "Portal", 9.99));
+        boxWithGames.add(new Game(51, "Half-Life 2", 14.99));
 
-        assertEquals(3, box.getSize());
-        assertEquals(1, box.getFirstOccurrence("Peer"));
-        assertEquals(-1, box.getFirstOccurrence("Kers"));
+        List<String> result = boxWithGames.getItemsAsStrings();
+
+        assertEquals("Game[id=50, name=Portal, price=9.99]", result.get(0));
+        assertEquals("Game[id=51, name=Half-Life 2, price=14.99]", result.get(1));
+    }
+
+    @Test
+    void testSearchAndSize() {
+        boxWithStrings.add("Appel");
+        boxWithStrings.add("Peer");
+        boxWithStrings.add("Banaan");
+
+        assertEquals(3, boxWithStrings.getSize());
+        assertEquals(1, boxWithStrings.getFirstOccurrence("Peer"));
+        assertEquals(-1, boxWithStrings.getFirstOccurrence("Kers"));
+    }
+
+    @Test
+    void testSearchAndSizeBoxOfGames() {
+        Game hollowKnight = new Game(7, "Hollow Knight", 14.99);
+        Game celeste = new Game(8, "Celeste", 19.99);
+        Game stardewValley = new Game(9, "Stardew Valley", 14.99);
+        Game undertale = new Game(10, "Undertale", 9.99);
+
+        boxWithGames.add(hollowKnight);
+        boxWithGames.add(celeste);
+        boxWithGames.add(stardewValley);
+
+        assertEquals(3, boxWithGames.getSize());
+        assertEquals(1, boxWithGames.getFirstOccurrence(celeste));
+        assertEquals(-1, boxWithGames.getFirstOccurrence(undertale));
     }
 
     @Test
     void testExistsAtIndex() {
-        box.add("Eerste");
+        boxWithStrings.add("Eerste");
 
-        Optional<String> valid = box.getItem(0);
-        Optional<String> invalid = box.getItem(99);
+        Optional<String> valid = boxWithStrings.getItem(0);
+        Optional<String> invalid = boxWithStrings.getItem(99);
 
         assertTrue(valid.isPresent());
         assertEquals("Eerste", valid.get());
@@ -70,11 +121,36 @@ public class DataBoxTest {
     }
 
     @Test
+    void testExistsAtIndexBoxOfGames() {
+        Game doom = new Game(99, "DOOM", 19.93);
+        boxWithGames.add(doom);
+
+        Optional<Game> valid = boxWithGames.getItem(0);
+        Optional<Game> invalid = boxWithGames.getItem(99);
+
+        assertTrue(valid.isPresent());
+        assertEquals(doom, valid.get());
+        assertTrue(invalid.isEmpty());
+    }
+
+    @Test
     void testFlush() {
-        box.add("Data");
-        List<String> result = box.flush();
+        boxWithStrings.add("Data");
+        List<String> result = boxWithStrings.flush();
 
         assertEquals(1, result.size());
-        assertEquals(0, box.getSize(), "Na een flush moet de box leeg zijn.");
+        assertEquals(0, boxWithStrings.getSize(), "Na een flush moet de box leeg zijn.");
     }
+
+    @Test
+    void testFlushBoxOfGames() {
+        boxWithGames.add(new Game(77, "Elden Ring", 59.99));
+        boxWithGames.add(new Game(78, "Bloodborne", 39.99));
+
+        List<Game> result = boxWithGames.flush();
+
+        assertEquals(2, result.size());
+        assertEquals(0, boxWithGames.getSize(), "Na een flush moet de box leeg zijn.");
+    }
+
 }
