@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TriplexTest {
     @Test
-    void shelf_canHoldFiveItems() {
+    void shelf_canHoldThreeItems() {
         TriplexV1<String> triplexV1 = new TriplexV1<>();
         triplexV1.setItem1("Item 1");
         triplexV1.setItem2("Item 2");
