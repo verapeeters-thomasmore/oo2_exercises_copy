@@ -18,15 +18,17 @@ public class TrafficLightTest {
 
     public int getDurationInSeconds(TrafficLight color, LocalTime time) {
         // Een Switch Expression die waarden berekent op basis van meerdere factoren
-        return switch (color) {
+        int result = switch (color) {
             case RED -> 60;
             case ORANGE -> 5;
             case GREEN -> {
-                boolean isDaytime = time.isAfter(LocalTime.of(7, 0)) && time.isBefore(LocalTime.of(19, 0));
+                boolean isDaytime = time.isAfter(LocalTime.of(6, 59))
+                        && time.isBefore(LocalTime.of(19, 0));
                 yield isDaytime ? 45 : 20; // Gebruik van yield in een block
             }
             default -> throw new IllegalArgumentException("Onbekende kleur: " + color);
         };
+        return result;
     }
 
     @Test
@@ -47,5 +49,9 @@ public class TrafficLightTest {
         assertEquals(20, getDurationInSeconds(TrafficLight.GREEN, night));
         // Test statische waarden
         assertEquals(60, getDurationInSeconds(TrafficLight.RED, morning));
+        // GREEN inclusief 7:00
+        assertEquals(45, getDurationInSeconds(TrafficLight.GREEN, LocalTime.of(7, 0)));
+        // GREEN exclusief 19:00
+        assertEquals(20, getDurationInSeconds(TrafficLight.GREEN, LocalTime.of(19, 0)));
     }
 }
