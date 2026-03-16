@@ -7,7 +7,7 @@ public record User(String email, String name, int reputationPoints) {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof User user)) return false;
+        if (o==null || !(o instanceof User user)) return false;
         return email != null && email.equalsIgnoreCase(user.email);
     }
 

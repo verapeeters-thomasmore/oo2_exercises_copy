@@ -18,6 +18,11 @@ public class UserIdentityTest {
 
         assertEquals(u1, u2, "De identiteit moet enkel op email gebaseerd zijn.");
         assertEquals(u1.hashCode(), u2.hashCode(), "Gelijke objecten moeten dezelfde hash hebben.");
+
+        assertNotEquals(u1, null);
+        assertNotEquals(u1, "dit is een string");
+        assertNotEquals(u1, new User(null, "user zonder email", 0));
+
     }
 
     @Test
