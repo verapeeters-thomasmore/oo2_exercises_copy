@@ -3,9 +3,10 @@ package be.thomasmore.oo2.week6_OPL;
 import java.util.*;
 
 public class VaultSystem {
-    private final Map<Integer, String> vaults = new HashMap<>();
+    private final Map<Integer, String> vaults;
 
     public VaultSystem() {
+        vaults = new HashMap<>();
         vaults.put(110, "Alice");
         vaults.put(205, "Bob");
         vaults.put(309, null);
@@ -21,6 +22,11 @@ public class VaultSystem {
     public Optional<String> getOwner(int vaultId) {
         return Optional.ofNullable(vaults.get(vaultId));
     }
+
+
+
+
+
 
     /**
      * Stap 3: Retourneer de naam of "DISPONIBEL" als er geen eigenaar is.
