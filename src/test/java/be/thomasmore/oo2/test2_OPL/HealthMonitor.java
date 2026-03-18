@@ -37,6 +37,7 @@ public class HealthMonitor {
                 .anyMatch(r -> r.ward().equalsIgnoreCase(wardName)
                         && r.urgency() == UrgencyLevel.EMERGENCY);
     }
+
     public double calculateAverageHeartRate(UrgencyLevel filterLevel) {
         List<Integer> rates = readings.stream()
                 .filter(r -> r.urgency() == filterLevel)

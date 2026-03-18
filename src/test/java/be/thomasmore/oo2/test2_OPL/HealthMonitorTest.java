@@ -7,6 +7,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HealthMonitorTest {
+    //Vraag 1
     @Test
     void testUrgencyLevelBehaviorPriorityCode() {
         assertEquals(10, UrgencyLevel.STABLE.getPriorityCode());
@@ -15,6 +16,7 @@ public class HealthMonitorTest {
         assertEquals(40, UrgencyLevel.EMERGENCY.getPriorityCode());
     }
 
+    //Vraag 1
     @Test
     void testUrgencyLevelBehaviorActionPlan() {
         assertEquals("Reguliere controle", UrgencyLevel.STABLE.getActionPlan());
@@ -23,6 +25,7 @@ public class HealthMonitorTest {
         assertEquals("Onmiddellijke interventie vereist!", UrgencyLevel.EMERGENCY.getActionPlan());
     }
 
+    //Vraag 2
     @Test
     void testMedicalReadingValidation() {
         // Test of een correcte meting correct wordt aangemaakt
@@ -40,29 +43,43 @@ public class HealthMonitorTest {
         }, "Een hartslag van 300 moet een IllegalArgumentException gooien.");
     }
 
+    //Vraag 2
+    @Test
+    void testMedicalReadingIdentity() {
+        //Gelijkheid op basis van patientId (ongeacht andere waarden)
+        MedicalReading meting1 = new MedicalReading("P999", 70, 36.5, "Ward A", UrgencyLevel.STABLE);
+        MedicalReading meting2 = new MedicalReading("P999", 120, 39.5, "ICU", UrgencyLevel.EMERGENCY);
+        MedicalReading meting3 = new MedicalReading("P111", 100, 38.2, "ICU", UrgencyLevel.WARNING);
+
+        assertEquals(meting1, meting2, "Twee records met hetzelfde patientId moeten gelijk zijn.");
+        assertNotEquals(meting1, meting3, "Twee records met verschillend patientId moeten niet gelijk zijn.");
+    }
+
+    //Vraag 3
     @Test
     void testFeverValidator() {
         DataValidator<MedicalReading> validator = new FeverValidator();
 
         // Test een meting zonder koorts
         MedicalReading healthy = new MedicalReading("P001", 72, 36.5, "Ward A", UrgencyLevel.STABLE);
-        assertTrue(validator.isValid(healthy), "36.5 graden moet als valide (geen koorts) worden gezien.");
+        assertTrue(validator.isValid(healthy), "36.5 graden moet als valid (geen koorts) worden gezien.");
 
         // Test een meting met koorts
         MedicalReading fever = new MedicalReading("P002", 95, 39.2, "Ward B", UrgencyLevel.WARNING);
-        assertFalse(validator.isValid(fever), "39.2 graden mag niet als valide (koortsvrij) worden gezien.");
+        assertFalse(validator.isValid(fever), "39.2 graden mag niet als valid (koortsvrij) worden gezien.");
 
         // Test exact 38.0 (grenswaarde)
         MedicalReading border = new MedicalReading("P003", 80, 38.0, "Ward A", UrgencyLevel.WARNING);
-        assertFalse(validator.isValid(border), "Exact 38.0 graden is niet strikt lager dan 38.0 en is dus niet 'valid'.");
+        assertFalse(validator.isValid(border), "Exact 38.0 graden is niet strikt lager dan 38.0 en is dus niet valid.");
     }
 
+    //Vraag 4
     @Test
     void testHealthMonitorInitialization() {
         List<String> rawData = List.of(
                 "P001;75;36.5;Ward A;STABLE",
                 "P002;120;39.0;ICU;CRITICAL",
-                "P001;75;36.5;Ward A;STABLE", // Duplicaat: mag niet toegevoegd worden
+                "P001;80;37.5;Ward A;STABLE", // Duplicaat: mag niet toegevoegd worden
                 "INVALID;DATA;HERE",           // Foutief formaat: moet overgeslagen worden
                 "P003;85;37.2;Ward B;NON_EXISTENT" // Onbekende urgentie: moet overgeslagen worden
         );
@@ -73,6 +90,7 @@ public class HealthMonitorTest {
         assertEquals(2, monitor.getReadings().size(), "Er zouden exact 2 unieke, valide metingen moeten zijn.");
     }
 
+    //Vraag 5
     @Test
     void testEmergencyDetection() {
         List<String> data = List.of(
@@ -91,6 +109,7 @@ public class HealthMonitorTest {
         // Test case-insensitivity
         assertTrue(monitor.hasEmergencyInWard("icu"), "De check moet hoofdletterongevoelig zijn.");
     }
+
     @Test
     void testAverageHeartRateCalculation() {
         List<String> data = List.of(

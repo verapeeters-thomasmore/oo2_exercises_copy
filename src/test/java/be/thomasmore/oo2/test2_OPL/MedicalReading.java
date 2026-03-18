@@ -1,5 +1,7 @@
 package be.thomasmore.oo2.test2_OPL;
 
+import java.util.Objects;
+
 public record MedicalReading(
         String patientId,
         int heartRate,
@@ -20,5 +22,17 @@ public record MedicalReading(
         if (temperature < 30.0 || temperature > 45.0) {
             throw new IllegalArgumentException("Temperatuur moet tussen 30.0 en 45.0 graden Celsius liggen. Ontvangen: " + temperature);
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof MedicalReading that)) return false;
+        return Objects.equals(patientId, that.patientId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(patientId);
     }
 }
