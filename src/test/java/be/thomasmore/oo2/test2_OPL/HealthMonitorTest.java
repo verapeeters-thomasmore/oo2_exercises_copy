@@ -2,6 +2,8 @@ package be.thomasmore.oo2.test2_OPL;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HealthMonitorTest {
@@ -53,5 +55,21 @@ public class HealthMonitorTest {
         // Test exact 38.0 (grenswaarde)
         MedicalReading border = new MedicalReading("P003", 80, 38.0, "Ward A", UrgencyLevel.WARNING);
         assertFalse(validator.isValid(border), "Exact 38.0 graden is niet strikt lager dan 38.0 en is dus niet 'valid'.");
+    }
+
+    @Test
+    void testHealthMonitorInitialization() {
+        List<String> rawData = List.of(
+                "P001;75;36.5;Ward A;STABLE",
+                "P002;120;39.0;ICU;CRITICAL",
+                "P001;75;36.5;Ward A;STABLE", // Duplicaat: mag niet toegevoegd worden
+                "INVALID;DATA;HERE",           // Foutief formaat: moet overgeslagen worden
+                "P003;85;37.2;Ward B;NON_EXISTENT" // Onbekende urgentie: moet overgeslagen worden
+        );
+
+        HealthMonitor monitor = new HealthMonitor(rawData);
+
+        // Controleer of er exact 2 valide en unieke metingen in de set zitten
+        assertEquals(2, monitor.getReadings().size(), "Er zouden exact 2 unieke, valide metingen moeten zijn.");
     }
 }
