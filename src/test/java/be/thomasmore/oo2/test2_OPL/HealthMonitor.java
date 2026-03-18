@@ -37,4 +37,20 @@ public class HealthMonitor {
                 .anyMatch(r -> r.ward().equalsIgnoreCase(wardName)
                         && r.urgency() == UrgencyLevel.EMERGENCY);
     }
+    public double calculateAverageHeartRate(UrgencyLevel filterLevel) {
+        List<Integer> rates = readings.stream()
+                .filter(r -> r.urgency() == filterLevel)
+                .map(MedicalReading::heartRate)
+                .toList();
+
+        if (rates.isEmpty()) {
+            return 0.0;
+        }
+
+        // Gebruik van reduce om de som te berekenen
+        int totalHeartRate = rates.stream()
+                .reduce(0, (a, b) -> a + b);
+
+        return (double) totalHeartRate / rates.size();
+    }
 }

@@ -91,4 +91,22 @@ public class HealthMonitorTest {
         // Test case-insensitivity
         assertTrue(monitor.hasEmergencyInWard("icu"), "De check moet hoofdletterongevoelig zijn.");
     }
+    @Test
+    void testAverageHeartRateCalculation() {
+        List<String> data = List.of(
+                "P001;60;36.5;Ward A;STABLE",
+                "P002;80;36.8;Ward A;STABLE",
+                "P003;120;38.5;ICU;CRITICAL"
+        );
+        HealthMonitor monitor = new HealthMonitor(data);
+
+        // Test gemiddelde voor STABLE ( (60 + 80) / 2 = 70.0 )
+        assertEquals(70.0, monitor.calculateAverageHeartRate(UrgencyLevel.STABLE), 0.01);
+
+        // Test gemiddelde voor CRITICAL (Enkel 120 / 1 = 120.0)
+        assertEquals(120.0, monitor.calculateAverageHeartRate(UrgencyLevel.CRITICAL), 0.01);
+
+        // Test voor een niveau zonder data
+        assertEquals(0.0, monitor.calculateAverageHeartRate(UrgencyLevel.EMERGENCY), 0.01);
+    }
 }
