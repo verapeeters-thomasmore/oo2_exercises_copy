@@ -8,6 +8,8 @@ public class HealthMonitorTest {
     @Test
     void testUrgencyLevelBehaviorPriorityCode() {
         assertEquals(10, UrgencyLevel.STABLE.getPriorityCode());
+        assertEquals(20, UrgencyLevel.WARNING.getPriorityCode());
+        assertEquals(30, UrgencyLevel.CRITICAL.getPriorityCode());
         assertEquals(40, UrgencyLevel.EMERGENCY.getPriorityCode());
     }
 
