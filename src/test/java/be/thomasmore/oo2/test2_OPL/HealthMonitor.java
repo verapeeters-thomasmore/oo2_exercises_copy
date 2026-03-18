@@ -31,4 +31,10 @@ public class HealthMonitor {
     public Set<MedicalReading> getReadings() {
         return Collections.unmodifiableSet(readings);
     }
+
+    public boolean hasEmergencyInWard(String wardName) {
+        return readings.stream()
+                .anyMatch(r -> r.ward().equalsIgnoreCase(wardName)
+                        && r.urgency() == UrgencyLevel.EMERGENCY);
+    }
 }

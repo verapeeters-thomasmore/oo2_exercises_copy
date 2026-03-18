@@ -72,4 +72,23 @@ public class HealthMonitorTest {
         // Controleer of er exact 2 valide en unieke metingen in de set zitten
         assertEquals(2, monitor.getReadings().size(), "Er zouden exact 2 unieke, valide metingen moeten zijn.");
     }
+
+    @Test
+    void testEmergencyDetection() {
+        List<String> data = List.of(
+                "P001;70;36.5;ICU;EMERGENCY",
+                "P002;80;37.0;ICU;STABLE",
+                "P003;90;38.5;Cardiology;WARNING"
+        );
+        HealthMonitor monitor = new HealthMonitor(data);
+
+        // Test positieve detectie (EMERGENCY aanwezig op ICU)
+        assertTrue(monitor.hasEmergencyInWard("ICU"), "Er zou een emergency op de ICU moeten zijn.");
+
+        // Test negatieve detectie (Geen EMERGENCY op Cardiology)
+        assertFalse(monitor.hasEmergencyInWard("Cardiology"), "Er zou geen emergency op Cardiology mogen zijn.");
+
+        // Test case-insensitivity
+        assertTrue(monitor.hasEmergencyInWard("icu"), "De check moet hoofdletterongevoelig zijn.");
+    }
 }
