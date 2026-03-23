@@ -1,9 +1,11 @@
 package be.thomasmore.oo2.test2_OPL;
 
+import be.thomasmore.oo2.week2_OPL.Person;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HealthMonitorTest {
@@ -88,6 +90,15 @@ public class HealthMonitorTest {
 
         // Controleer of er exact 2 valide en unieke metingen in de set zitten
         assertEquals(2, monitor.getReadings().size(), "Er zouden exact 2 unieke, valide metingen moeten zijn.");
+    }
+
+  //Vraag 4 BIS
+    @Test
+    void testHealthMonitorInitializationFromCsv() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+
+        // Controleer of er exact 2 valide en unieke metingen in de set zitten
+        assertEquals(29, monitor.getReadings().size(), "Er zouden exact 29 unieke, valide metingen moeten zijn.");
     }
 
     //Vraag 5

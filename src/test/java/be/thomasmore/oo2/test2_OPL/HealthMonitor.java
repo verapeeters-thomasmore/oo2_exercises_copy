@@ -1,19 +1,36 @@
 package be.thomasmore.oo2.test2_OPL;
 
 import java.util.*;
+import java.util.stream.Collectors;
+
+import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
 
 public class HealthMonitor {
-    private final Set<MedicalReading> readings = new HashSet<>();
+    private Set<MedicalReading> readings;
 
     public HealthMonitor(List<String> data) {
+        readings = new HashSet<>();
         for (String line : data) {
             parseLine(line).ifPresent(readings::add);
         }
     }
 
+    public HealthMonitor(String csvFile) {
+        readings = readAndMapCSV(csvFile, parts -> parseLineParts(parts))
+                .stream()
+                .filter(optionalReading -> optionalReading.isPresent())
+                .map(optionalReading -> optionalReading.get())
+                .distinct()
+                .collect(Collectors.toSet());
+    }
+
     private Optional<MedicalReading> parseLine(String line) {
+        String[] parts = line.split(";");
+        return parseLineParts(parts);
+    }
+
+    private Optional<MedicalReading> parseLineParts(String[] parts) {
         try {
-            String[] parts = line.split(";");
             if (parts.length != 5) return Optional.empty();
 
             return Optional.of(new MedicalReading(
