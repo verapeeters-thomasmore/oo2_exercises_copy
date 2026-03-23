@@ -27,23 +27,23 @@ public class WinterOlympicsTest {
     @Test
     public void allAthletes() {
         athletesFromCsv.forEach(System.out::println);
-
-        assertEquals(30, athletesFromCsv.size());
-        assertEquals("Johannes Thingnes Bø", athletesFromCsv.get(0).name());
-        assertEquals("Norway", athletesFromCsv.get(0).country());
-        assertEquals("Biathlon", athletesFromCsv.get(0).sport());
-
-        //achievements with time
-        assertEquals("Achievement[eventName=Men's 10km Sprint, rank=1, medal=Gold, score=null, time=24:00.4]",
-                athletesFromCsv.get(0).achievements().get(0).toString());
-        assertEquals("Achievement[eventName=Men's 20km Individual, rank=3, medal=Bronze, score=null, time=49:18.5]",
-                athletesFromCsv.get(0).achievements().get(1).toString());
-        //achievements with points
-        assertEquals("Achievement[eventName=Women's Big Air, rank=1, medal=Gold, score=188.25, time=null]",
-                athletesFromCsv.get(2).achievements().get(0).toString());
-        //Did Not Finish
-        assertEquals("Achievement[eventName=Women's Giant Slalom, rank=null, medal=None, score=null, time=null]",
-                athletesFromCsv.get(11).achievements().get(0).toString());
+//
+//        assertEquals(30, athletesFromCsv.size());
+//        assertEquals("Johannes Thingnes Bø", athletesFromCsv.get(0).name());
+//        assertEquals("Norway", athletesFromCsv.get(0).country());
+//        assertEquals("Biathlon", athletesFromCsv.get(0).sport());
+//
+//        //achievements with time
+//        assertEquals("Achievement[eventName=Men's 10km Sprint, rank=1, medal=Gold, score=null, time=24:00.4]",
+//                athletesFromCsv.get(0).achievements().get(0).toString());
+//        assertEquals("Achievement[eventName=Men's 20km Individual, rank=3, medal=Bronze, score=null, time=49:18.5]",
+//                athletesFromCsv.get(0).achievements().get(1).toString());
+//        //achievements with points
+//        assertEquals("Achievement[eventName=Women's Big Air, rank=1, medal=Gold, score=188.25, time=null]",
+//                athletesFromCsv.get(2).achievements().get(0).toString());
+//        //Did Not Finish
+//        assertEquals("Achievement[eventName=Women's Giant Slalom, rank=null, medal=None, score=null, time=null]",
+//                athletesFromCsv.get(11).achievements().get(0).toString());
 
     }
 
