@@ -6,42 +6,43 @@ import java.util.stream.Collectors;
 import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
 
 public class HealthMonitor {
-    private Set<MedicalReading> readings;
-
-    public HealthMonitor(List<String> data) {
-        readings = new HashSet<>();
-        for (String line : data) {
-            parseLine(line).ifPresent(readings::add);
-        }
-    }
+    private final Set<MedicalReading> readings;
 
     public HealthMonitor(String csvFile) {
         readings = readAndMapCSV(csvFile, parts -> parseLineParts(parts))
                 .stream()
-                .filter(optionalReading -> optionalReading.isPresent())
-                .map(optionalReading -> optionalReading.get())
-                .distinct()
                 .collect(Collectors.toSet());
     }
 
-    private Optional<MedicalReading> parseLine(String line) {
-        String[] parts = line.split(";");
-        return parseLineParts(parts);
+    private MedicalReading parseLineParts(String[] parts) {
+        if (parts.length != 5) throw new RuntimeException("file bevat foute lijn: " + parts.toString());
+        return new MedicalReading(
+                parts[0],
+                Integer.parseInt(parts[1]),
+                Double.parseDouble(parts[2]),
+                parts[3],
+                UrgencyLevel.valueOf(parts[4])
+        );
     }
 
-    private Optional<MedicalReading> parseLineParts(String[] parts) {
-        try {
-            if (parts.length != 5) return Optional.empty();
+    public int getSize() {
+        return readings.size();
+    }
 
-            return Optional.of(new MedicalReading(
-                    parts[0],
-                    Integer.parseInt(parts[1]),
-                    Double.parseDouble(parts[2]),
-                    parts[3],
-                    UrgencyLevel.valueOf(parts[4])
-            ));
+    public Optional<MedicalReading> addLine(String line) {
+        try {
+            MedicalReading medicalReading = parseLineParts(line.split(";"));
+            readings.add(medicalReading);
+            return Optional.of(medicalReading);
         } catch (Exception e) {
             return Optional.empty(); // Skip foutieve data
+        }
+    }
+
+    public HealthMonitor(List<String> data) {
+        readings = new HashSet<>();
+        for (String line : data) {
+            addLine(line).ifPresent(readings::add);
         }
     }
 

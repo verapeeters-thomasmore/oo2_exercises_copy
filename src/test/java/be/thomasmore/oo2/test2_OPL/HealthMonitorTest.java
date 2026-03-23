@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static be.thomasmore.oo2.test2_OPL.UrgencyLevel.EMERGENCY;
+import static be.thomasmore.oo2.test2_OPL.UrgencyLevel.STABLE;
 import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,7 +17,7 @@ public class HealthMonitorTest {
         assertEquals(10, UrgencyLevel.STABLE.getPriorityCode());
         assertEquals(20, UrgencyLevel.WARNING.getPriorityCode());
         assertEquals(30, UrgencyLevel.CRITICAL.getPriorityCode());
-        assertEquals(40, UrgencyLevel.EMERGENCY.getPriorityCode());
+        assertEquals(40, EMERGENCY.getPriorityCode());
     }
 
     //Vraag 1
@@ -24,7 +26,7 @@ public class HealthMonitorTest {
         assertEquals("Reguliere controle", UrgencyLevel.STABLE.getActionPlan());
         assertEquals("Verhoogde observatie", UrgencyLevel.WARNING.getActionPlan());
         assertEquals("Onmiddellijke interventie vereist!", UrgencyLevel.CRITICAL.getActionPlan());
-        assertEquals("Onmiddellijke interventie vereist!", UrgencyLevel.EMERGENCY.getActionPlan());
+        assertEquals("Onmiddellijke interventie vereist!", EMERGENCY.getActionPlan());
     }
 
     //Vraag 2
@@ -50,7 +52,7 @@ public class HealthMonitorTest {
     void testMedicalReadingIdentity() {
         //Gelijkheid op basis van patientId (ongeacht andere waarden)
         MedicalReading meting1 = new MedicalReading("P999", 70, 36.5, "Ward A", UrgencyLevel.STABLE);
-        MedicalReading meting2 = new MedicalReading("P999", 120, 39.5, "ICU", UrgencyLevel.EMERGENCY);
+        MedicalReading meting2 = new MedicalReading("P999", 120, 39.5, "ICU", EMERGENCY);
         MedicalReading meting3 = new MedicalReading("P111", 100, 38.2, "ICU", UrgencyLevel.WARNING);
 
         assertEquals(meting1, meting2, "Twee records met hetzelfde patientId moeten gelijk zijn.");
@@ -58,6 +60,33 @@ public class HealthMonitorTest {
     }
 
     //Vraag 3
+    @Test
+    void testHealthMonitorInitializationFromCsv() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+
+        // Controleer of er exact 2 valide en unieke metingen in de set zitten
+        assertEquals(29, monitor.getSize(), "Er zouden exact 29 unieke, valide metingen moeten zijn.");
+        //er zit een meting voor patient P017 in de monitor
+        assertTrue(monitor.getReadings().contains(new MedicalReading("P017", 54, 36.8, "Cardiology", EMERGENCY)));
+    }
+
+    //Vraag 4
+    @Test
+    void testHealthMonitorAddLine() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+
+        //voor we iets doen zitten er 29 metingen in de monitor
+        assertEquals(29, monitor.getSize());
+        assertFalse(monitor.getReadings().contains(new MedicalReading("P001", 100, 30, "", STABLE)));
+
+        monitor.addLine("P001;75;36.5;Ward A;STABLE");
+
+        // Controleer of er exact 2 valide en unieke metingen in de set zitten
+        assertEquals(30, monitor.getSize());
+        assertTrue(monitor.getReadings().contains(new MedicalReading("P001", 100, 30, "", STABLE)));
+    }
+
+    //Vraag XXX
     @Test
     void testFeverValidator() {
         DataValidator<MedicalReading> validator = new FeverValidator();
@@ -73,32 +102,6 @@ public class HealthMonitorTest {
         // Test exact 38.0 (grenswaarde)
         MedicalReading border = new MedicalReading("P003", 80, 38.0, "Ward A", UrgencyLevel.WARNING);
         assertFalse(validator.isValid(border), "Exact 38.0 graden is niet strikt lager dan 38.0 en is dus niet valid.");
-    }
-
-    //Vraag 4
-    @Test
-    void testHealthMonitorInitialization() {
-        List<String> rawData = List.of(
-                "P001;75;36.5;Ward A;STABLE",
-                "P002;120;39.0;ICU;CRITICAL",
-                "P001;80;37.5;Ward A;STABLE", // Duplicaat: mag niet toegevoegd worden
-                "INVALID;DATA;HERE",           // Foutief formaat: moet overgeslagen worden
-                "P003;85;37.2;Ward B;NON_EXISTENT" // Onbekende urgentie: moet overgeslagen worden
-        );
-
-        HealthMonitor monitor = new HealthMonitor(rawData);
-
-        // Controleer of er exact 2 valide en unieke metingen in de set zitten
-        assertEquals(2, monitor.getReadings().size(), "Er zouden exact 2 unieke, valide metingen moeten zijn.");
-    }
-
-  //Vraag 4 BIS
-    @Test
-    void testHealthMonitorInitializationFromCsv() {
-        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
-
-        // Controleer of er exact 2 valide en unieke metingen in de set zitten
-        assertEquals(29, monitor.getReadings().size(), "Er zouden exact 29 unieke, valide metingen moeten zijn.");
     }
 
     //Vraag 5
@@ -137,6 +140,6 @@ public class HealthMonitorTest {
         assertEquals(120.0, monitor.calculateAverageHeartRate(UrgencyLevel.CRITICAL), 0.01);
 
         // Test voor een niveau zonder data
-        assertEquals(0.0, monitor.calculateAverageHeartRate(UrgencyLevel.EMERGENCY), 0.01);
+        assertEquals(0.0, monitor.calculateAverageHeartRate(EMERGENCY), 0.01);
     }
 }
