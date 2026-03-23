@@ -1,3 +1,4 @@
+patientId;heartRate;temperature;ward;urgency
 P001;139;37.9;Oncology;WARNING
 P002;98;36.1;ICU;STABLE
 P003;138;39.5;General;CRITICAL

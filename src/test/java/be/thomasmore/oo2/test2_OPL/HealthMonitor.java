@@ -1,17 +1,18 @@
 package be.thomasmore.oo2.test2_OPL;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static be.thomasmore.oo2.utilities.FileUtils.readAndMapCSV;
 
 public class HealthMonitor {
-    private final Set<MedicalReading> readings;
+    private final Map<String, MedicalReading> readings;
 
     public HealthMonitor(String csvFile) {
         readings = readAndMapCSV(csvFile, parts -> parseLineParts(parts))
                 .stream()
-                .collect(Collectors.toSet());
+                .collect(Collectors.toMap(reading -> reading.patientId(), reading -> reading));
     }
 
     private MedicalReading parseLineParts(String[] parts) {
@@ -29,47 +30,31 @@ public class HealthMonitor {
         return readings.size();
     }
 
+    public Optional<MedicalReading> findMedicalReading(String patientid) {
+        return Optional.ofNullable(readings.get(patientid));
+    }
+
     public Optional<MedicalReading> addLine(String line) {
         try {
             MedicalReading medicalReading = parseLineParts(line.split(";"));
-            readings.add(medicalReading);
+            readings.put(medicalReading.patientId(), medicalReading);
             return Optional.of(medicalReading);
         } catch (Exception e) {
             return Optional.empty(); // Skip foutieve data
         }
     }
 
-    public HealthMonitor(List<String> data) {
-        readings = new HashSet<>();
-        for (String line : data) {
-            addLine(line).ifPresent(readings::add);
-        }
-    }
-
-    public Set<MedicalReading> getReadings() {
-        return Collections.unmodifiableSet(readings);
-    }
-
     public boolean hasEmergencyInWard(String wardName) {
-        return readings.stream()
+        return readings.values().stream()
                 .anyMatch(r -> r.ward().equalsIgnoreCase(wardName)
                         && r.urgency() == UrgencyLevel.EMERGENCY);
     }
 
     public double calculateAverageHeartRate(UrgencyLevel filterLevel) {
-        List<Integer> rates = readings.stream()
+        return readings.values().stream()
                 .filter(r -> r.urgency() == filterLevel)
-                .map(MedicalReading::heartRate)
-                .toList();
-
-        if (rates.isEmpty()) {
-            return 0.0;
-        }
-
-        // Gebruik van reduce om de som te berekenen
-        int totalHeartRate = rates.stream()
-                .reduce(0, (a, b) -> a + b);
-
-        return (double) totalHeartRate / rates.size();
+                .mapToInt(MedicalReading::heartRate)
+                .average()
+                .orElse(0.0);
     }
 }
