@@ -64,7 +64,7 @@ public class HealthMonitorTest {
         HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
 
         // er zitten 30 metingen in de monitor
-        assertEquals(30, monitor.getSize(), "Er zouden exact 29 unieke, valide metingen moeten zijn.");
+        assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
 
         //er zit een meting voor patient P001 in de monitor
         assertTrue(monitor.findMedicalReading("P001").isPresent());
@@ -74,6 +74,12 @@ public class HealthMonitorTest {
 
         //er zit GEEN meting voor patient P999 in de monitor
         assertTrue(monitor.findMedicalReading("P999").isEmpty());
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInput() {
+        assertThrows(RuntimeException.class, () -> new be.thomasmore.oo2.test2_dcl.HealthMonitor("test2/invalid_medical_readings.csv"));
     }
 
     //Vraag 4
@@ -161,7 +167,7 @@ public class HealthMonitorTest {
         assertFalse(validator.isValid(border), "Exact 38.0 graden is niet strikt lager dan 38.0 en is dus niet valid.");
     }
 
-    //Vraag 5
+    //Vraag 6
     @Test
     void testEmergencyDetection() {
         HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
