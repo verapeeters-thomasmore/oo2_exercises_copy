@@ -34,16 +34,6 @@ public class HealthMonitor {
         return Optional.ofNullable(readings.get(patientid));
     }
 
-    public Optional<MedicalReading> addLine(String line) {
-        try {
-            MedicalReading medicalReading = parseLineParts(line.split(";"));
-            readings.put(medicalReading.patientId(), medicalReading);
-            return Optional.of(medicalReading);
-        } catch (Exception e) {
-            return Optional.empty(); // Skip foutieve data
-        }
-    }
-
     public boolean hasEmergencyInWard(String wardName) {
         return readings.values().stream()
                 .anyMatch(r -> r.ward().equalsIgnoreCase(wardName)
