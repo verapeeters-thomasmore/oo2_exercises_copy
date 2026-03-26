@@ -79,7 +79,7 @@ public class HealthMonitorTest {
     //Vraag 3
     @Test
     void testHealthMonitorInvalidInput() {
-        assertThrows(RuntimeException.class, () -> new be.thomasmore.oo2.test2_dcl.HealthMonitor("test2/invalid_medical_readings.csv"));
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings.csv"));
     }
 
     //Vraag 4
