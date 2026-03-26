@@ -66,6 +66,23 @@ public class HealthMonitorTest {
         // er zitten 30 metingen in de monitor
         assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
 
+        //er komen nog meer tests of dit goed werkt na vraag 4 (findMedicalReading)
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInputTooManyEntries() {
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings_too_many.csv"));
+    }
+
+    //Vraag 3 en vraag 4
+    @Test
+    void testHealthMonitorInitializationFromCsvWithFindMedicalReading() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+
+        // er zitten 30 metingen in de monitor
+        assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
+
         //er zit een meting voor patient P001 in de monitor
         assertTrue(monitor.findMedicalReading("P001").isPresent());
 
@@ -74,12 +91,6 @@ public class HealthMonitorTest {
 
         //er zit GEEN meting voor patient P999 in de monitor
         assertTrue(monitor.findMedicalReading("P999").isEmpty());
-    }
-
-    //Vraag 3
-    @Test
-    void testHealthMonitorInvalidInput() {
-        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings.csv"));
     }
 
     //Vraag 4
