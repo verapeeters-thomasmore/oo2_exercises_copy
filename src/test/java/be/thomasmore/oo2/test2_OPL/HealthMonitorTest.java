@@ -2,8 +2,6 @@ package be.thomasmore.oo2.test2_OPL;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
-
 import static be.thomasmore.oo2.test2_OPL.UrgencyLevel.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -157,5 +155,30 @@ public class HealthMonitorTest {
 
         // Test gemiddelde voor UNKNOWN
         assertEquals(0.0, monitor.calculateAverageHeartRate(UNKNOWN), 0.01);
+    }
+
+    @Test
+    void testGenerateCt() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+        monitor.printRecords();
+    }
+
+    //Vraag 3 en vraag 4
+    @Test
+    void testHealthMonitorInitializationFromCsvHardCoded() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+        monitor.initWithoutCsvFile();
+
+        // er zitten 30 metingen in de monitor
+        assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
+
+        //er zit een meting voor patient P001 in de monitor
+        assertTrue(monitor.findMedicalReading("P001").isPresent());
+
+        //er zit een meting voor patient P017 in de monitor
+        assertTrue(monitor.findMedicalReading("P017").isPresent());
+
+        //er zit GEEN meting voor patient P999 in de monitor
+        assertTrue(monitor.findMedicalReading("P999").isEmpty());
     }
 }
