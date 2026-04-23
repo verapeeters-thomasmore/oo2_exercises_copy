@@ -2,8 +2,6 @@ package be.thomasmore.oo2.test2_OPL;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
-
 import static be.thomasmore.oo2.test2_OPL.UrgencyLevel.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -66,6 +64,41 @@ public class HealthMonitorTest {
         // er zitten 30 metingen in de monitor
         assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
 
+        //er komen nog meer tests of dit goed werkt na vraag 4 (findMedicalReading)
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInputTooManyEntries() {
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings_too_many.csv"));
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInputHeartRateNotANumber() {
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings_heartRate.csv"));
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInputTemperatureTooHigh() {
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings_temperature.csv"));
+    }
+
+    //Vraag 3
+    @Test
+    void testHealthMonitorInvalidInputUnexistingUrgencyLevel() {
+        assertThrows(RuntimeException.class, () -> new HealthMonitor("test2/invalid_medical_readings_urgency.csv"));
+    }
+
+    //Vraag 3 en vraag 4
+    @Test
+    void testHealthMonitorInitializationFromCsvWithFindMedicalReading() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+
+        // er zitten 30 metingen in de monitor
+        assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
+
         //er zit een meting voor patient P001 in de monitor
         assertTrue(monitor.findMedicalReading("P001").isPresent());
 
@@ -74,79 +107,6 @@ public class HealthMonitorTest {
 
         //er zit GEEN meting voor patient P999 in de monitor
         assertTrue(monitor.findMedicalReading("P999").isEmpty());
-    }
-
-    //Vraag 3
-    @Test
-    void testHealthMonitorInvalidInput() {
-        assertThrows(RuntimeException.class, () -> new be.thomasmore.oo2.test2_dcl.HealthMonitor("test2/invalid_medical_readings.csv"));
-    }
-
-    //Vraag 4
-    @Test
-    void testHealthMonitorAddLineNewPatient() {
-        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
-
-        //voor we iets doen zitten er 30 metingen in de monitor
-        assertEquals(30, monitor.getSize());
-        //en patient P999 zit er NIET in
-        assertFalse(monitor.findMedicalReading("P999").isPresent());
-
-        //addLine:
-        Optional<MedicalReading> result = monitor.addLine("P999;75;36.5;Ward A;STABLE");
-
-        assertTrue(result.isPresent());
-        assertEquals("P999", result.get().patientId());
-        assertEquals(75, result.get().heartRate());
-        assertEquals(36.5, result.get().temperature());
-        assertEquals("Ward A", result.get().ward());
-        assertEquals(STABLE, result.get().urgency());
-
-        assertEquals(31, monitor.getSize());
-        Optional<MedicalReading> p999 = monitor.findMedicalReading("P999");
-        assertTrue(p999.isPresent());
-    }
-
-    //Vraag 4
-    @Test
-    void testHealthMonitorAddLineExistingPatient() {
-        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
-
-        //voor we iets doen zitten er 30 metingen in de monitor
-        assertEquals(30, monitor.getSize());
-        //en patient P001 zit er in met heartRate 139
-        Optional<MedicalReading> p001Before = monitor.findMedicalReading("P001");
-        assertTrue(p001Before.isPresent());
-        assertEquals(139, p001Before.get().heartRate());
-
-        //addLine:
-        Optional<MedicalReading> result = monitor.addLine("P001;75;36.5;Ward A;STABLE");
-
-        assertTrue(result.isPresent());
-        assertEquals("P001", result.get().patientId());
-        assertEquals(75, result.get().heartRate());
-        assertEquals(36.5, result.get().temperature());
-        assertEquals("Ward A", result.get().ward());
-        assertEquals(STABLE, result.get().urgency());
-
-        assertEquals(30, monitor.getSize());
-        Optional<MedicalReading> p001After = monitor.findMedicalReading("P001");
-        assertTrue(p001After.isPresent());
-        assertEquals("P001", p001After.get().patientId());
-        assertEquals(75, p001After.get().heartRate());
-    }
-
-    //Vraag 4
-    @Test
-    void testHealthMonitorAddLineDataWithError() {
-        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
-
-        assertTrue(monitor.addLine("").isEmpty()); //no data
-        assertTrue(monitor.addLine("P001").isEmpty()); //only 1 field iso 5
-        assertTrue(monitor.addLine("P001;75;36.5;Ward A;STABLE;blabla").isEmpty()); //6 fields iso 5
-        assertTrue(monitor.addLine("P001;75;36.5;Ward A;blabla").isEmpty()); //last field is not a valid UrgencyLevel
-        assertTrue(monitor.addLine("P001;blabla;36.5;Ward A;STABLE").isEmpty()); //heartRate is not a number
-        assertTrue(monitor.addLine("P001;75;blabla;Ward A;STABLE").isEmpty()); //heartRate is not a number
     }
 
     //Vraag 5
@@ -182,6 +142,7 @@ public class HealthMonitorTest {
         assertTrue(monitor.hasEmergencyInWard("CARDIOLOGY"));
     }
 
+    //Vraag 7
     @Test
     void testAverageHeartRateCalculation() {
         HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
@@ -194,5 +155,30 @@ public class HealthMonitorTest {
 
         // Test gemiddelde voor UNKNOWN
         assertEquals(0.0, monitor.calculateAverageHeartRate(UNKNOWN), 0.01);
+    }
+
+    @Test
+    void testGenerateCt() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+        monitor.printRecords();
+    }
+
+    //Vraag 3 en vraag 4
+    @Test
+    void testHealthMonitorInitializationFromCsvHardCoded() {
+        HealthMonitor monitor = new HealthMonitor("test2/medical_readings.csv");
+        monitor.initWithoutCsvFile();
+
+        // er zitten 30 metingen in de monitor
+        assertEquals(30, monitor.getSize(), "Er zouden exact 30 unieke, valide metingen moeten zijn.");
+
+        //er zit een meting voor patient P001 in de monitor
+        assertTrue(monitor.findMedicalReading("P001").isPresent());
+
+        //er zit een meting voor patient P017 in de monitor
+        assertTrue(monitor.findMedicalReading("P017").isPresent());
+
+        //er zit GEEN meting voor patient P999 in de monitor
+        assertTrue(monitor.findMedicalReading("P999").isEmpty());
     }
 }

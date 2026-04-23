@@ -1,0 +1,7 @@
+patientId;heartRate;temperature;ward;urgency
+P001;139;37.9;Oncology;WARNING
+P002;98;36.1;ICU;STABLE
+P003;138;39.5;General;CRITICAL
+P004;78;36.4;Pediatrics;STABLE
+P005;140;40.4;Neurology;CRITICAL
+P006;125;37.6;Pediatrics;WARNING;2much
