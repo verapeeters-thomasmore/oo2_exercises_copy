@@ -1,0 +1,21 @@
+logId;locationCode;personCode;task;done
+01;SRV;PL092;Replace failed cooling fan;YES
+02;MAC;BK103;Oil change for compressor motor;NO
+03;ASM;RW918;Calibrate robotic arm;YES
+04;KIT;MT552;Deep clean ventilation hood;YES
+05;OFF;PL092;Service AC unit;NO
+06;CHS;ZN021;Check vessel pressure;YES
+07;LDC;FD882;Inspect safety lighting;YES
+08;LAB;PJ445;Recalibrate centrifuge;NO
+09;SRV;KS129;Cable management audit;YES
+10;MAC;YT607;Tighten drive belt;YES
+11;ASM;DH492;PLC diagnostic;NO
+12;KIT;OI331;Check fridge coolant;YES
+13;LDC;VX550;Service dock leveler;NO
+14;CHS;PL092;Verify eye-wash station;YES
+15;OFF;PL092;Test fire alarm;YES
+16;LAB;RE204;Sterilize autoclave;YES
+17;ASM;KB773;Replace conveyor rollers;NO
+18;SRV;MN512;Update UPS firmware;YES
+19;MAC;OP884;Lubricate hydraulic bearings;YES
+20;KIT;PL092;Inspect industrial oven seals;NO
