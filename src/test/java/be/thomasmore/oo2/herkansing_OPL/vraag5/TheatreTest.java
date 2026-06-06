@@ -1,7 +1,13 @@
-package be.thomasmore.oo2.herkansing.vraag6;
+package be.thomasmore.oo2.herkansing_OPL.vraag5;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class TheatreTest {
-/*
+
     // --- calculateAveragePriceOfAvailableSeatsInRow ---
 
     @Test
@@ -64,6 +70,4 @@ class TheatreTest {
         ));
         assertEquals(42.0, theatre.calculateAveragePriceOfAvailableSeatsInRow(3));
     }
-
- */
 }

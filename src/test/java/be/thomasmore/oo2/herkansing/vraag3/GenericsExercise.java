@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing.vraag4;
+package be.thomasmore.oo2.herkansing.vraag3;
 
 public class GenericsExercise {
     /*

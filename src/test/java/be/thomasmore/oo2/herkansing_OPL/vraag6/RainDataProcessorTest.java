@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing.vraag3;
+package be.thomasmore.oo2.herkansing_OPL.vraag6;
 
 import org.junit.jupiter.api.Test;
 

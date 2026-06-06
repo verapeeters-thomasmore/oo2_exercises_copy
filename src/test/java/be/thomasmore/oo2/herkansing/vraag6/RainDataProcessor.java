@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing.vraag3;
+package be.thomasmore.oo2.herkansing.vraag6;
 
 import java.time.LocalDate;
 import java.util.List;

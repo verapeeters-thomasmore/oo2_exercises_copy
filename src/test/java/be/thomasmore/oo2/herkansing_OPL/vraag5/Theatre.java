@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing_OPL.vraag6;
+package be.thomasmore.oo2.herkansing_OPL.vraag5;
 
 import java.util.List;
 

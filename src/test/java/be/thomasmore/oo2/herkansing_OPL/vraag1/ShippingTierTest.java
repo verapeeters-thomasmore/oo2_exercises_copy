@@ -1,7 +1,12 @@
 package be.thomasmore.oo2.herkansing_OPL.vraag1;
 
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 class ShippingTierTest {
-/*
+
     @Test
     void enumContainsAllTiers() {
         assertEquals(4, ShippingTier.values().length);
@@ -27,22 +32,22 @@ class ShippingTierTest {
         assertEquals("ECO", ShippingTier.ECONOMY.getTrackingPrefix());
     }
 
-    // --- fromCode ---
+    // --- fromPrefix ---
 
     @Test
     void fromCode_validPrefix_returnsCorrectTier() {
-        assertEquals(ShippingTier.STANDARD,  ShippingTier.fromCode("STD"));
-        assertEquals(ShippingTier.EXPRESS,   ShippingTier.fromCode("EXP"));
-        assertEquals(ShippingTier.OVERNIGHT, ShippingTier.fromCode("OVR"));
-        assertEquals(ShippingTier.ECONOMY,   ShippingTier.fromCode("ECO"));
+        assertEquals(ShippingTier.STANDARD,  ShippingTier.fromPrefix("STD"));
+        assertEquals(ShippingTier.EXPRESS,   ShippingTier.fromPrefix("EXP"));
+        assertEquals(ShippingTier.OVERNIGHT, ShippingTier.fromPrefix("OVR"));
+        assertEquals(ShippingTier.ECONOMY,   ShippingTier.fromPrefix("ECO"));
     }
 
     @Test
     void fromCode_invalidPrefix_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromCode("XXX"));
-        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromCode(""));
+        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromPrefix("XXX"));
+        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromPrefix(""));
         // Enum name is not a valid tracking prefix
-        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromCode("STANDARD"));
+        assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromPrefix("STANDARD"));
     }
 
     // --- deliveryWindow ---
@@ -88,5 +93,5 @@ class ShippingTierTest {
         assertEquals("2 working days", ShippingTier.OVERNIGHT.deliveryWindow(1000));
     }
 
- */
+
 }

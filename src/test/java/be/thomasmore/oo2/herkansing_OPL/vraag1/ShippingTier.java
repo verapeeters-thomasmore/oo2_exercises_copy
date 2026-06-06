@@ -22,7 +22,7 @@ public enum ShippingTier {
         return trackingPrefix;
     }
 
-    public static ShippingTier fromCode(String trackingPrefix) {
+    public static ShippingTier fromPrefix(String trackingPrefix) {
         for (ShippingTier tier : ShippingTier.values()) {
             if (tier.getTrackingPrefix().equals(trackingPrefix)) {
                 return tier;
@@ -32,20 +32,16 @@ public enum ShippingTier {
     }
 
     public String deliveryWindow(int distanceInKilometers) {
-        switch (this) {
-            case ECONOMY -> {
-                return "5-7 working days";
-            }
-            case STANDARD -> {
-                return "3-5 working days";
-            }
+        return switch (this) {
+            case ECONOMY -> "5-7 working days";
+            case STANDARD -> "3-5 working days";
             default -> {
                 if (distanceInKilometers < 200) {
-                    return "next day";
+                    yield "next day";
                 } else {
-                    return "2 working days";
+                    yield "2 working days";
                 }
             }
-        }
+        };
     }
 }

@@ -93,50 +93,54 @@ class BookRegistrationTest {
         assertEquals(5,           r.availableCopies());
     }
 
-    // --- equals ---
+   // --- identity ---
 
     @Test
-    void equals_sameRegistrationIdAndIsbn_areEqual() {
+    void identity_sameRegistrationIdAndIsbn_areEqual() {
         BookRegistration a = new BookRegistration(1L, VALID_ISBN, VALID_TITLE,  3);
         BookRegistration b = new BookRegistration(1L, VALID_ISBN, "Other Title", 9);
         assertEquals(a, b);
     }
 
     @Test
-    void equals_differentRegistrationId_notEqual() {
+    void identity_differentRegistrationId_notEqual() {
         BookRegistration a = new BookRegistration(1L, VALID_ISBN, VALID_TITLE, 1);
         BookRegistration b = new BookRegistration(2L, VALID_ISBN, VALID_TITLE, 1);
         assertNotEquals(a, b);
     }
 
     @Test
-    void equals_differentIsbn_notEqual() {
+    void identity_differentIsbn_notEqual() {
         BookRegistration a = new BookRegistration(1L, "9780451524935", VALID_TITLE, 1);
         BookRegistration b = new BookRegistration(1L, "9780142407332", VALID_TITLE, 1);
         assertNotEquals(a, b);
     }
 
     @Test
-    void equals_nonBookRegistrationObject_notEqual() {
+    void identity_nonBookRegistrationObject_notEqual() {
         BookRegistration a = new BookRegistration(1L, VALID_ISBN, VALID_TITLE, 1);
         assertNotEquals(a, "not a BookRegistration");
         assertNotEquals(a, null);
     }
 
-    // --- hashCode ---
+    // --- unicity ---
 
     @Test
-    void hashCode_equalObjects_sameHashCode() {
+    void unicity_equalObjects() {
         BookRegistration a = new BookRegistration(1L, VALID_ISBN, VALID_TITLE,  3);
         BookRegistration b = new BookRegistration(1L, VALID_ISBN, "Other Title", 9);
-        assertEquals(a.hashCode(), b.hashCode());
+        Set<BookRegistration> set = new java.util.HashSet<>();
+        set.add(a);
+        set.add(b);
+        assertEquals(1, set.size());
     }
 
     @Test
-    void hashCode_differentRegistrationId_differentHashCode() {
+    void unicity_differentRegistrationId() {
         BookRegistration a = new BookRegistration(1L, VALID_ISBN, VALID_TITLE, 1);
         BookRegistration b = new BookRegistration(2L, VALID_ISBN, VALID_TITLE, 1);
-        assertNotEquals(a.hashCode(), b.hashCode());
+        Set<BookRegistration> set = Set.of(a, b);
+        assertEquals(2, set.size());
     }
 
  */

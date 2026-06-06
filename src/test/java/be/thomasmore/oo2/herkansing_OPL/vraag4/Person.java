@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing_OPL.vraag5;
+package be.thomasmore.oo2.herkansing_OPL.vraag4;
 
 import java.time.LocalTime;
 

@@ -1,7 +1,14 @@
-package be.thomasmore.oo2.herkansing.vraag5;
+package be.thomasmore.oo2.herkansing_OPL.vraag4;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalTime;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class VolunteerRegistryTest {
-    /*
     VolunteerRegistry volunteerRegistry = new VolunteerRegistry(List.of(
             new Person("Jan Janssens", 25, "Antwerpen", LocalTime.of(9, 0), LocalTime.of(17, 0)),
             new Person("Annelies De Smet", 34, "Gent", LocalTime.of(13, 0), LocalTime.of(21, 0)),
@@ -87,5 +94,4 @@ class VolunteerRegistryTest {
         VolunteerRegistry empty = new VolunteerRegistry(List.of());
         assertFalse(empty.hasAdultVolunteer("Antwerpen", LocalTime.of(12, 0)));
     }
-    */
 }

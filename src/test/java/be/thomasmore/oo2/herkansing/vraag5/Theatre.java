@@ -1,4 +1,4 @@
-package be.thomasmore.oo2.herkansing.vraag6;
+package be.thomasmore.oo2.herkansing.vraag5;
 
 public class Theatre {
 //    private final List<CinemaSeat> seats;
