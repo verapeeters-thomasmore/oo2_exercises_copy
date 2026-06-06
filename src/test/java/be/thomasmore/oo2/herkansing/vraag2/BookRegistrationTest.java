@@ -1,5 +1,11 @@
 package be.thomasmore.oo2.herkansing.vraag2;
 
+import org.junit.jupiter.api.Test;
+
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 class BookRegistrationTest {
 /*
     private static final String VALID_ISBN  = "9780451524935"; // exactly 13 chars

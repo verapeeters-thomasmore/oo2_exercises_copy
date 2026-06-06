@@ -1,5 +1,13 @@
 package be.thomasmore.oo2.herkansing.vraag4;
 
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalTime;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 class VolunteerRegistryTest {
     /*
     VolunteerRegistry volunteerRegistry = new VolunteerRegistry(List.of(

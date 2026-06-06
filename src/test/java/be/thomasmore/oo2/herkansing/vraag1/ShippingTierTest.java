@@ -1,5 +1,10 @@
 package be.thomasmore.oo2.herkansing.vraag1;
 
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 class ShippingTierTest {
 /*
     @Test
@@ -30,7 +35,7 @@ class ShippingTierTest {
     // --- fromPrefix ---
 
     @Test
-    void fromCode_validPrefix_returnsCorrectTier() {
+    void fromPrefix_validPrefix_returnsCorrectTier() {
         assertEquals(ShippingTier.STANDARD,  ShippingTier.fromPrefix("STD"));
         assertEquals(ShippingTier.EXPRESS,   ShippingTier.fromPrefix("EXP"));
         assertEquals(ShippingTier.OVERNIGHT, ShippingTier.fromPrefix("OVR"));
@@ -38,7 +43,7 @@ class ShippingTierTest {
     }
 
     @Test
-    void fromCode_invalidPrefix_throwsIllegalArgumentException() {
+    void fromPrefix_invalidPrefix_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromPrefix("XXX"));
         assertThrows(IllegalArgumentException.class, () -> ShippingTier.fromPrefix(""));
         // Enum name is not a valid tracking prefix
